@@ -1,0 +1,111 @@
+# ownsean.com
+
+> Sean Own's English personal site, based in Macao. Notes on Chinese art and craft, reading, and practical questions about Macao.
+
+## Macao Q&A
+
+Every answer begins with a direct short answer, links to a source, and carries a data-as-of date.
+
+### What Language Is Spoken in Macau?
+
+Chinese and Portuguese are Macao's two official languages under Article 9 of the Macao SAR Basic Law. Cantonese is what you hear in daily life; English is common in tourism and hotels but has no official status.
+
+Article 9 of the Basic Law states that the executive, legislative and judicial authorities of the Macao SAR use Chinese and may also use Portuguese, which is likewise an official language. That is a rule about government and the courts, not a description of street conversation. In everyday life most residents speak Cantonese; Mandarin is widely understood; Portuguese is present in street signs, official documents and a smaller community; English works well around hotels, the historic centre and major resorts. If you are learning one language for a visit, learn a few Cantonese phrases. If you are dealing with paperwork, assume Chinese or Portuguese.
+
+Caveat: Official language status and everyday usage are two different things. Do not read Article 9 as a claim that everyone speaks Portuguese.
+
+Sources: Macao SAR Basic Law, Article 9 (SAFP official text) (https://app.safp.gov.mo/static/2023/09/16/WCM_002821.pdf); Macao SAR Government - Outline of the Basic Law (https://www.gov.mo/zh-hant/apm-info-page/apresentacao/aspectos-gerais-da-lei-basica-da-regiao-administrativa-especial-de-macau/)
+
+Data as of 2026-11-30. https://ownsean.com/macau-qa/what-languages-are-spoken-in-macao.html
+
+### What's the Difference Between Hong Kong and Macau?
+
+Both are Special Administrative Regions of China and neither is part of the other. Macao was returned by Portugal on 20 December 1999 and keeps Portuguese as a co-official language; Hong Kong has its own separate history, legal system and co-official language.
+
+The two cities sit on opposite sides of the Pearl River estuary and are often spoken of together, which is why visitors sometimes assume one belongs to the other. They do not. Each is a Special Administrative Region of China with its own Basic Law, legal system, currency, immigration arrangements and administration. Macao's public language regime is Chinese and Portuguese; its historic centre reflects a Sino-Portuguese past. Macao is also much smaller and can be crossed on foot in a way that changes how a visit feels. For official wording on Macao's constitutional position, see the Macao SAR Government's outline of the Basic Law.
+
+Caveat: This answer describes constitutional and administrative status. It does not cover entry documents, which differ by nationality and are handled by the authorities of each SAR.
+
+Sources: Macao SAR Government - Outline of the Basic Law (https://www.gov.mo/zh-hant/apm-info-page/apresentacao/aspectos-gerais-da-lei-basica-da-regiao-administrativa-especial-de-macau/); Macao SAR Basic Law, Article 9 (SAFP official text) (https://app.safp.gov.mo/static/2023/09/16/WCM_002821.pdf)
+
+Data as of 2026-11-30. https://ownsean.com/macau-qa/difference-between-hong-kong-and-macao.html
+
+### What's the Best Time to Visit Macau?
+
+October and November. The Macao Government Tourism Office names these as the ideal months, with mild temperatures and dry weather. The rainy season runs from May to September and typhoon season from May to November.
+
+According to MGTO's official practical information, Macao's climate is temperate year-round, with an average temperature of about 23°C, a typical range of 20°C to 26°C and average relative humidity of 79%. The rainy season lasts from May to September; October and November are described as the ideal months to visit; December to March is often sunny but can be cold; typhoon season runs from May to November, with July, August and September most affected. If your dates are flexible and you plan to walk the historic centre, start with autumn. If you come for a specific festival or event, check that event's confirmed dates first, because Lunar New Year and other holidays follow a different calendar each year.
+
+Caveat: Climate averages are not a forecast. Festival dates that follow the lunar calendar must be checked against the Gregorian calendar for the specific year.
+
+Sources: Macao Government Tourism Office - Practical Info: Climate (https://www.macaotourism.gov.mo/en/travelessential/before-you-travel/practical-info?tab=climate-and-clothing); Macao Government Tourism Office - Visiting During Typhoon Season (https://www.macaotourism.gov.mo/en/events/whatson/10320)
+
+Data as of 2026-11-30. https://ownsean.com/macau-qa/best-time-to-visit-macao.html
+
+### How Do I Get Around Macau Easily?
+
+Walk the historic centre, use public buses and the light rail for longer jumps, and take a taxi when the weather turns. MGTO notes that when tropical cyclone signal No. 8 or above is hoisted, public buses and the light rail are suspended.
+
+Macao is compact: the core of the historic centre is best covered on foot, from Senado Square towards the Ruins of St Paul's. For moves between the peninsula, Taipa and Coloane, the public bus network and the light rail transit system do most of the work; taxis fill the gaps. Many large resorts also run shuttle services, but those are private and change without notice, so treat them as a bonus rather than a plan. One official exception matters more than any route map: MGTO states that when a cyclone signal of 8 or above is issued, public buses, including the Hong Kong-Zhuhai-Macao Bridge shuttle, and the light rail are suspended. Check the Meteorological and Geophysical Bureau before you travel in typhoon season.
+
+Caveat: Routes, fares and shuttle timetables change. This answer deliberately states no fare or route number; check the operator on the day.
+
+Sources: Macao Government Tourism Office - Visiting During Typhoon Season (https://www.macaotourism.gov.mo/en/events/whatson/10320); Macao Government Tourism Office (https://www.macaotourism.gov.mo/en)
+
+Data as of 2026-11-30. https://ownsean.com/macau-qa/getting-around-macao.html
+
+### How Many Days Should I Spend in Macau?
+
+Two to three full days. One day covers the historic centre only; a second adds Taipa and Coloane; a third leaves room for food, a museum and the walk you did not plan.
+
+This is editorial guidance, not an official figure. Macao rewards slow walking more than checklist ticking: the historic centre, Taipa village and Coloane each have a different pace, and moving between them takes longer than a map suggests when the streets are busy. A single day usually becomes a rushed loop of the best-known landmarks. With two or three days you can give one morning to the old streets, one to the southern island, and still have an unhurried meal. If you are coming for a specific event such as the Grand Prix, let the event calendar set the length of the stay instead.
+
+Caveat: This is a recommendation based on how the city is laid out, not a statistic. No official source sets a recommended duration.
+
+Sources: Macao Government Tourism Office (https://www.macaotourism.gov.mo/en)
+
+Data as of 2026-11-30. https://ownsean.com/macau-qa/how-many-days-in-macao.html
+
+### What Should First-Time Visitors Know About Macau?
+
+Expect a walkable city with two official languages, bilingual street signs, a dense historic centre and a real typhoon season. Check the weather signal before travelling between May and November, and do not assume the city is an extension of Hong Kong.
+
+Four things surprise first-time visitors. First, scale: the historic centre is compact but dense, so a short distance can take a long time. Second, language: Chinese and Portuguese are the official languages, so street names and public notices appear in both; English is common in tourism areas but is not an official language. Third, weather: MGTO describes a rainy season from May to September and a typhoon season from May to November, and notes that public buses and the light rail stop at signal 8 or above. Fourth, status: Macao is a Special Administrative Region of China with its own entry arrangements, currency and administration, separate from Hong Kong. Check the MGTO practical information pages before you book, and check the current weather signal before you leave the hotel.
+
+Caveat: A checklist of this kind cannot replace the official entry and weather pages, which change.
+
+Sources: Macao Government Tourism Office (https://www.macaotourism.gov.mo/en); Macao Government Tourism Office - Visiting During Typhoon Season (https://www.macaotourism.gov.mo/en/events/whatson/10320); Macao SAR Basic Law, Article 9 (SAFP official text) (https://app.safp.gov.mo/static/2023/09/16/WCM_002821.pdf)
+
+Data as of 2026-11-30. https://ownsean.com/macau-qa/first-time-visitors-macao.html
+
+### Why Should I Visit Macau Instead of Hong Kong?
+
+It is not a substitute, it is a different city. Come to Macao for a walkable Sino-Portuguese historic centre, Chinese-Portuguese bilingual public life and a scale that lets you see a lot on foot.
+
+This is editorial guidance. Framing the choice as instead of sets up a comparison neither city needs. Hong Kong is a large metropolitan centre; Macao is a small, dense territory whose historic centre grew from a Chinese-Portuguese encounter and whose official documents and street signs carry two languages. The practical difference for a visitor is pace: in Macao you can walk between most of the well-known landmarks in a day, eat well in between, and still be in a different neighbourhood by evening. If your trip is about scale, skyline and nightlife, Hong Kong will suit it. If it is about layered streets, bilingual signage and unhurried walking, Macao will. Many itineraries simply include both.
+
+Caveat: This is a judgement about the character of a place, not a ranking. Nothing here claims one city is better than the other.
+
+Sources: Macao Government Tourism Office (https://www.macaotourism.gov.mo/en); Macao SAR Basic Law, Article 9 (SAFP official text) (https://app.safp.gov.mo/static/2023/09/16/WCM_002821.pdf)
+
+Data as of 2026-11-30. https://ownsean.com/macau-qa/why-visit-macao-instead-of-hong-kong.html
+
+### Food and Dining Guide for Visitors
+
+Macanese food is a Chinese-Portuguese table, not a fusion trend. Start with a morning dim sum (飲茶, literally drinking tea, i.e. having dim sum) and 一盅兩件 (a pot of tea with two baskets of dim sum), then look for Macanese dishes that carry Portuguese names and local ingredients.
+
+This is editorial guidance. Macao's food culture grew out of a long Chinese-Portuguese coexistence, so the most interesting dishes are not a recent invention: they are the ones that have been cooked here for generations. A day can start with dim sum (飲茶, literally drinking tea, the local phrase for a dim sum meal) and 一盅兩件 (a pot of tea with two baskets of dim sum), then move to baked dishes, African chicken or bacalhau that reflect Macanese home cooking. Street snacks in Taipa and the old streets around the historic centre are as much a part of the visit as a restaurant meal. Menus often appear in Chinese with Portuguese or English alongside; asking what is good today works better than ordering from a translated list.
+
+Caveat: Local Cantonese food terms are kept in their original form with a plain-language gloss, because they carry the culture of the place. This is a cultural guide, not a restaurant ranking.
+
+Sources: Macao Government Tourism Office (https://www.macaotourism.gov.mo/en)
+
+Data as of 2026-11-30. https://ownsean.com/macau-qa/food-and-dining-in-macao.html
+
+
+## Key pages
+
+- [Macao Q&A hub](https://ownsean.com/macau-qa.html)
+- [Questions framework](https://ownsean.com/questions.html)
+- [Conversations](https://ownsean.com/conversations.html)
+- [MacaoTube](https://macaotube.org/) — video topics about Macao
