@@ -145,3 +145,17 @@
 .bigfoot ul{list-style:none;padding:0;margin:0}.bigfoot li{padding:.25rem 0;font-size:.92rem}
 .bigfoot a{text-decoration:none}
 .bf-c{text-align:center;opacity:.5;font-size:.85rem;margin:2rem 0 0}
+.visa-check{background:rgba(212,175,110,.06);border:1px solid rgba(212,175,110,.35);border-radius:18px;padding:1.6rem 1.6rem 1.2rem;margin:2rem 0}
+.visa-check h2{margin:0 0 .3rem;text-transform:none!important;letter-spacing:0!important}
+.visa-lead{margin:0 0 1rem;opacity:.8}
+.vc-box input{width:100%;padding:1rem 1.2rem;border-radius:12px;border:0;font-size:1.05rem;font-family:inherit;background:#fff;color:#111}
+.vc-list{list-style:none;margin:.4rem 0 0;padding:0;background:#121a33;border:1px solid rgba(255,255,255,.15);border-radius:12px;overflow:hidden}
+.vc-list:empty{display:none}.vc-list li{padding:.7rem 1.1rem;cursor:pointer;text-transform:none!important;letter-spacing:0!important}
+.vc-list li:hover{background:rgba(212,175,110,.2)}
+.vc-out:empty{display:none}
+.vc-card{margin-top:1rem;padding:1rem 1.2rem;border-radius:12px;border-left:5px solid #d4af6e;background:rgba(255,255,255,.05)}
+.vc-card.free{border-color:#3fa796}.vc-card.adv{border-color:#e0704f}.vc-card.voa{border-color:#c9a24b}
+.vc-k{font-weight:700;font-size:1.15rem;margin:0 0 .3rem;text-transform:none!important;letter-spacing:0!important}
+.vc-tip{font-size:.9rem;opacity:.8;margin:1rem 0 .2rem}.vc-src{font-size:.8rem;opacity:.55;margin:.6rem 0 0}
+
+.nav-links a{white-space:nowrap}
