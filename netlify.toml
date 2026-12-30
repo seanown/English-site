@@ -34,6 +34,17 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "https://meetmacao.info/*"
+  to = "https://meetmacao.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.meetmacao.info/*"
+  to = "https://meetmacao.com/:splat"
+  status = 301
+  force = true
+
 # ── 2026-12-31 主站改為 meetmacao.com；ownsean.com 全站 301 ──
 [[redirects]]
   from = "https://ownsean.com/*"
