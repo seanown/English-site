@@ -21,7 +21,7 @@
 
 ## 1. 頁面 HEAD（標準 boilerplate）
 
-新增頁面請用 `scripts/enhance_heads.py` 自動補齊 preconnect / components.css / hreflang / og / Plausible / JSON-LD（冪等、可重跑）。手寫時照這份：
+新增頁面請用 `scripts/enhance_heads.py` 自動補齊 preconnect / components.css / hreflang / og / JSON-LD（冪等、可重跑）。手寫時照這份：
 
 ```html
 <!DOCTYPE html>
@@ -50,7 +50,6 @@
 <meta name="twitter:title" content="EVENT TITLE — Sean Own">
 <meta name="twitter:description" content="One-line English summary.">
 <meta name="twitter:image" content="https://ownsean.com/img/og/SLUG.jpg">
-<script defer data-domain="ownsean.com" src="https://plausible.io/js/script.js"></script>
 </head>
 ```
 
@@ -207,7 +206,7 @@ footer「Go」欄（以現行頁面如 `contact.html` 為準）：
 
 1. 寫 `SLUG.html`（照上面片段）。
 2. 把圖片壓成 WebP 放 `img/`，更新 `generate_og.py` 的 `PAGES` 加 `SLUG`。
-3. 跑 `python scripts/enhance_heads.py`（補 preconnect/components/hreflang/og/plausible）。
+3. 跑 `python scripts/enhance_heads.py`（補 preconnect/components/hreflang/og）。
 4. 跑 `python scripts/generate_og.py`（生成 OG 圖）。
 5. 在 `sitemap.xml` 加 `<url><loc>https://ownsean.com/SLUG.html</loc>...`。
 6. 在 `news.html` 的 `.news-grid` 加新聞卡（照 §8）。

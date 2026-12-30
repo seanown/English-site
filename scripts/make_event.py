@@ -122,7 +122,6 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:title" content="{title} — Sean Own">
 <meta name="twitter:description" content="{summary}">
 <meta name="twitter:image" content="https://ownsean.com/img/og/{slug}.jpg">
-<script defer data-domain="ownsean.com" src="https://plausible.io/js/script.js"></script>
 <style>{style}</style>
 </head>
 <body>

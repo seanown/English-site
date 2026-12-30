@@ -9,12 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/components.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="How ownsean.com handles data: two cookieless-style analytics tools, no advertising, no selling of personal data, and how to withdraw consent.">
+<meta name="description" content="How ownsean.com handles data: one consent-based analytics tool, no advertising, no selling of personal data, and how to withdraw consent.">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sean Own">
 <meta property="og:title" content="Privacy — Sean Own">
-<meta property="og:description" content="How ownsean.com handles data: two analytics tools, no advertising, no selling of personal data.">
+<meta property="og:description" content="How ownsean.com handles data: one consent-based analytics tool, no advertising, no selling of personal data.">
 <meta property="og:url" content="https://ownsean.com/privacy.html">
 <link rel="canonical" href="https://ownsean.com/privacy.html">
 <link rel="alternate" hreflang="en" href="https://ownsean.com/privacy.html">
@@ -23,7 +23,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy — Sean Own">
-<meta name="twitter:description" content="How ownsean.com handles data: two analytics tools, no advertising, no selling of personal data.">
+<meta name="twitter:description" content="How ownsean.com handles data: one consent-based analytics tool, no advertising, no selling of personal data.">
 
 <style>
   :root{
@@ -133,7 +133,6 @@
     .footer-grid{grid-template-columns:1fr;}
   }
 </style>
-<script defer data-domain="ownsean.com" src="https://plausible.io/js/script.js"></script>
   <!-- Google Analytics 4 — ownsean.com (Consent Mode v2 Basic) -->
   <script src="js/analytics.js"></script>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=G-J92ZJ07QRW" style="display:none;visibility:hidden" title="ga"></iframe></noscript>
@@ -188,7 +187,7 @@
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="container">
-    <div class="eyebrow">Last Updated · October 2026</div>
+    <div class="eyebrow">Last Updated · December 2026</div>
     <h1 class="display">Privacy</h1>
     <p class="gold-line">What this site records, what it does not, and how to switch it off.</p>
   </div>
@@ -200,14 +199,14 @@
     <div class="prose-wrap">
 
       <div class="meta-note">
-        <p><strong>In short:</strong> this site uses two analytics tools to understand which pages are read. It runs no advertising, sets no advertising cookies, sells no personal data, and never asks you for your name or email unless you choose to send it. You can decline analytics entirely and read the whole site.</p>
+        <p><strong>In short:</strong> this site uses Google Analytics (only after you press Accept) to understand which pages are read. It runs no advertising, sets no advertising cookies, sells no personal data, and never asks you for your name or email unless you choose to send it. You can decline analytics entirely and read the whole site.</p>
       </div>
 
       <h2>Who runs this site</h2>
       <p>This site is operated by Sean Own (OWN ZHEN XUAN), based in Macau. Questions about this policy, or a request to delete data associated with you, can be sent through the <a href="contact.html">contact page</a>.</p>
 
       <h2>What is collected</h2>
-      <p>Only aggregate, anonymous reading statistics. Specifically, the two analytics tools may record:</p>
+      <p>Only aggregate, anonymous reading statistics. Specifically, the analytics tool may record:</p>
       <ul>
         <li>Which page you opened, and which page you opened next</li>
         <li>Whether the page was opened directly or arrived from a search engine, another site, or a shared link</li>
@@ -216,20 +215,15 @@
       </ul>
       <p>None of this is linked to your name, your email address, or any account. There is no login and no user profile on this site.</p>
 
-      <h2>The two tools used</h2>
+      <h2>The tool used</h2>
       <table class="table-2">
         <thead>
           <tr><th>Tool</th><th>What it does</th><th>Your control</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td>Plausible</td>
-            <td>Counts visits and page views without setting any cookie or storing anything on your device.</td>
-            <td>Runs immediately; it collects nothing personal by design.</td>
-          </tr>
-          <tr>
             <td>Google Analytics 4</td>
-            <td>Provides the same page-view counts plus richer breakdowns (sources, navigation order, time on page).</td>
+            <td>Counts page views and gives breakdowns (sources, navigation order, time on page).</td>
             <td>Runs in <strong>Consent Mode</strong>: the measurement script loads with analytics storage switched <em>off</em>, and only becomes active if you press <strong>Accept</strong> on the banner. If you press <strong>Decline</strong>, no analytics identifiers are stored.</td>
           </tr>
         </tbody>

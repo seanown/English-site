@@ -6,7 +6,6 @@ Idempotent: safe to re-run. Handles:
   #3 og:image / twitter:image           -> replaced with per-page branded OG
   #5 Person + Organization JSON-LD     -> added to index.html only
   #6 hreflang en / zh-Hant / x-default -> inserted after <link rel=canonical>
-  #8 Plausible (no-cookie analytics)   -> inserted before </head>
   #A  components.css link              -> inserted after Google Fonts <link>
 """
 import re, json
@@ -19,7 +18,6 @@ SLUG["404"] = "index"   # 404 fallback uses index OG
 def og_url(stem):
     return f"https://ownsean.com/img/og/{SLUG[stem]}.jpg"
 
-PLAUSIBLE = '<script defer data-domain="ownsean.com" src="https://plausible.io/js/script.js"></script>'
 COMPONENTS = '<link rel="stylesheet" href="css/components.css">'
 
 PRECONNECT_GAPI = '<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -93,11 +91,6 @@ def add_hreflang(html, stem):
         return html, False
     return html.replace(m.group(1), m.group(1) + "\n" + block, 1), True
 
-def add_plausible(html):
-    if 'plausible.io/js/script.js' in html:
-        return html, False
-    return html.replace("</head>", PLAUSIBLE + "\n</head>", 1), True
-
 def set_og(html, stem):
     url = og_url(stem)
     changed = False
@@ -125,7 +118,6 @@ def process(path):
     txt, ok = add_components(txt);   actions.append(("components.css", ok))
     txt, ok = add_hreflang(txt, stem); actions.append(("hreflang", ok))
     txt, ok = set_og(txt, stem);     actions.append(("og:image", ok))
-    txt, ok = add_plausible(txt);    actions.append(("plausible", ok))
     if stem == "index":
         txt, ok = add_jsonld_index(txt); actions.append(("jsonld", ok))
     if txt != orig:

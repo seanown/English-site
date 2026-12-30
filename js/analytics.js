@@ -56,4 +56,65 @@
     gtag('event', 'consent_update', { consent_state: v });
     document.dispatchEvent(new CustomEvent('consentchange', { detail: v }));
   };
+
+  // ── 5. 自訂事件：跨站點擊 crosssite_to_video／Q&A 閱讀 qa_read ──
+  // 只在訪客同意 analytics 後才送出；未同意者不排隊、不補發。
+  function allowed() {
+    return readConsent() === 'granted';
+  }
+
+  function send(name, params) {
+    if (!allowed()) return;
+    gtag('event', name, params || {});
+  }
+
+  // 5a. 點擊任何連往 macaotube.org 的連結（含首頁「Watch MacaoTube →」）
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="macaotube.org"]') : null;
+    if (!a) return;
+    var text = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    send('crosssite_to_video', {
+      link_url: a.href,
+      link_text: text,
+      from_page: location.pathname
+    });
+  }, true);
+
+  // 5b. Q&A 閱讀：macau-qa.html、macau-qa/*、questions.html
+  //     捲動達 75% 或可見停留 60 秒，每頁只送一次。
+  var path = location.pathname;
+  var isQA = /\/macau-qa(\/|\.html$|$)/.test(path) || /\/questions\.html$/.test(path);
+  if (isQA) {
+    var sent = false;
+    var seconds = 0;
+    var qaPage = path;
+
+    function fireQA(trigger) {
+      if (sent) return;
+      sent = true;
+      window.clearInterval(timer);
+      send('qa_read', {
+        qa_page: qaPage,
+        qa_trigger: trigger,
+        qa_seconds: seconds
+      });
+    }
+
+    function onScroll() {
+      var doc = document.documentElement;
+      var height = doc.scrollHeight - window.innerHeight;
+      if (height > 0 && (window.scrollY || doc.scrollTop) / height >= 0.75) {
+        fireQA('scroll_75');
+        window.removeEventListener('scroll', onScroll);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    var timer = setInterval(function () {
+      if (sent) return;
+      if (document.visibilityState === 'visible') seconds += 1;
+      if (seconds >= 60) fireQA('time_60');
+    }, 1000);
+  }
 })();
