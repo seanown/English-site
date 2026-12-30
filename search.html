@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Macao &mdash; Macau Q&amp;A by Sean Own</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/airship.css">
+<link rel="stylesheet" href="css/qa-v2.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Search every question, answer, itinerary, timeline entry and essay about Macao (Macau).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Macau Q&amp;A by Sean Own">
+<meta property="og:title" content="Search Macao &mdash; Macau Q&amp;A by Sean Own">
+<meta property="og:description" content="Search every question, answer, itinerary, timeline entry and essay about Macao (Macau).">
+<meta property="og:image" content="https://ownsean.com/img/og/macau-qa.jpg">
+<meta property="og:url" content="https://ownsean.com/search.html">
+<link rel="canonical" href="https://ownsean.com/search.html">
+<link rel="alternate" hreflang="en" href="https://ownsean.com/search.html">
+<link rel="alternate" hreflang="x-default" href="https://ownsean.com/search.html">
+<meta name="twitter:card" content="summary_large_image">
+
+  <script src="js/analytics.js"></script>
+<meta name="robots" content="noindex,follow">
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" style="text-decoration:none;">MACAU<span>Q&amp;A</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+    <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+    <div class="nav-links">
+      <a href="macau-qa.html">Questions</a>
+      <a href="itineraries/index.html">Itineraries</a>
+      <a href="macao-history/index.html">History</a>
+      <a href="essays/index.html">Essays</a>
+      <a href="about.html">About Sean</a>
+      <a href="https://macaotube.org/?utm_source=ownsean&utm_medium=referral&utm_campaign=video_entry" class="btn btn-accent" target="_blank" rel="noopener">Watch MacaoTube &rarr;</a>
+    </div>
+  </div>
+</nav>
+<main class="container">
+<article class="qa-topic">
+  <p class="eyebrow">Macau Q&amp;A by Sean Own</p>
+  <h1 class="display">Search Macao</h1>
+  <p class="lede">Type a question or a word: visa, ferry, egg tart, Grand Prix, Chinese New Year, rent. We search 159 entries: questions, answers, itineraries, the timeline and the essays.</p>
+  <form class="qa-search" role="search" onsubmit="return false;">
+    <label for="q-search" class="sr-only">Search</label>
+    <input id="q-search" type="search" placeholder="Ask anything about Macao&hellip;" autocomplete="off" autofocus>
+  </form>
+  <p class="qa-pill" id="q-count"></p>
+  <ul id="q-results" class="qa-results" aria-live="polite"></ul>
+  <section class="qa-note"><h2>Try one of these</h2>
+    <p><a href="?q=visa">visa</a> &middot; <a href="?q=ferry+hong+kong">ferry hong kong</a> &middot; <a href="?q=egg+tart">egg tart</a> &middot; <a href="?q=grand+prix">grand prix</a> &middot; <a href="?q=chinese+new+year">chinese new year</a> &middot; <a href="?q=rent">rent</a> &middot; <a href="?q=casino">casino</a> &middot; <a href="?q=portuguese">portuguese</a></p>
+  </section>
+</article>
+<script>
+(function(){
+  var D=[], input=document.getElementById('q-search'), out=document.getElementById('q-results'), cnt=document.getElementById('q-count');
+  fetch('search-index.json').then(function(r){return r.json();}).then(function(j){D=j.items; var q=new URLSearchParams(location.search).get('q'); if(q){input.value=q;} if(input.value) run(input.value); else cnt.textContent=D.length+' entries ready'; });
+  var CM=[[/getting-there/,'c1','Getting Here'],[/entry-money/,'c2','Visas & Money'],[/food/,'c3','Food & Drink'],[/festivals/,'c4','Festivals'],[/grand-prix/,'c5','Grand Prix'],[/heritage/,'c6','Heritage & History'],[/casinos/,'c7','Casinos & Shows'],[/culture/,'c8','Culture & Life'],[/living/,'c9','Living & Working'],[/policy/,'c10','Policy & Future'],[/^itineraries/,'c11','Itineraries'],[/^macao-history/,'c6','Macao Timeline'],[/^essays/,'c12','Essays'],[/^sean/,'c13','About Sean']];
+  function cat(u){for(var i=0;i<CM.length;i++){if(CM[i][0].test(u))return [CM[i][1],CM[i][2]];}return ['c14','Macao'];}
+  function score(it, terms){
+    var hay=(it.t+' '+it.k+' '+it.d+' '+it.w.join(' ')).toLowerCase(), sc=0;
+    for(var i=0;i<terms.length;i++){
+      var t=terms[i]; if(hay.indexOf(t)===-1) return -1;
+      if(it.t.toLowerCase().indexOf(t)>-1) sc+=6;
+      else if(it.w.indexOf(t)>-1) sc+=3;
+      else sc+=1;
+      if(it.t.toLowerCase().indexOf(t)===0) sc+=4;
+    }
+    return sc+it.p;
+  }
+  function run(v){
+    var terms=v.toLowerCase().split(/\s+/).filter(function(x){return x.length>1;}); out.innerHTML='';
+    if(!terms.length){cnt.textContent='';return;}
+    var hits=D.map(function(it){return [score(it,terms),it];}).filter(function(x){return x[0]>=0;}).sort(function(a,b){return b[0]-a[0];});
+    cnt.textContent=hits.length+' result'+(hits.length===1?'':'s');
+    hits.slice(0,40).forEach(function(h){var it=h[1]; var li=document.createElement('li'); li.className='rcard';
+      var a=document.createElement('a'); a.href=it.u; var c=cat(it.u);
+      var im=document.createElement('div'); im.className='rc-img '+c[0]; im.innerHTML='<span>'+c[1]+'</span>';
+      var b=document.createElement('div'); b.className='rc-body';
+      var cl=document.createElement('p'); cl.className='rc-cat'; cl.textContent=it.y==='Question'?'Planned answer':(it.y==='Answer'?'Answered':it.y);
+      var t=document.createElement('p'); t.className='rc-title'; t.textContent=it.t;
+      b.appendChild(cl); b.appendChild(t);
+      if(it.d){var d=document.createElement('p'); d.className='rc-snip'; d.textContent=it.d.slice(0,120); b.appendChild(d);}
+      a.appendChild(im); a.appendChild(b); li.appendChild(a); out.appendChild(li);});
+    if(!hits.length){var li=document.createElement('li'); li.innerHTML='No match yet. It may be planned: <a href="macau-qa.html#all">see all 100 questions</a>.'; out.appendChild(li);}
+    history.replaceState(null,'','?q='+encodeURIComponent(v));
+  }
+  var t; input.addEventListener('input',function(){clearTimeout(t); t=setTimeout(function(){run(input.value);},120);});
+})();
+</script>
+</main>
+<footer class="footer"><div class="container">
+<p><a href="privacy.html">Privacy</a> &middot; <a href="questions.html">All questions</a> &middot; <a href="about.html">About Sean</a> &middot; <a href="https://macaotube.org/">MacaoTube</a></p>
+<p>&copy; 2026 Macau Q&amp;A by Sean Own</p>
+</div></footer>
+<script src="js/consent-banner.js"></script>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mmenu-top container">
+    <a class="logo" href="index.html" style="text-decoration:none">MACAU<span>Q&amp;A</span></a>
+    <form role="search" action="search.html" method="get" class="mmenu-search"><input type="search" name="q" placeholder="Ask anything about Macao" aria-label="Search Macao"><button type="submit" aria-label="Search">&#9906;</button></form>
+    <button class="mmenu-close" id="mmenu-close" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="container mmenu-body">
+    <ul class="mmenu-cats">
+<li><a href="macau-qa/topic-getting-there.html">Getting Here<small>From Hong Kong by ferry or bridge, the airport, taxis</small></a></li>
+<li><a href="macau-qa/topic-entry-money.html">Visas &amp; Money<small>Passports, the pataca, Hong Kong dollars, mobile pay</small></a></li>
+<li><a href="macau-qa/topic-food.html">Food &amp; Drink<small>Egg tarts, pork chop buns, Macanese, street food</small></a></li>
+<li><a href="macau-qa/topic-festivals.html">Festivals &amp; What's On<small>Chinese New Year, fireworks, holidays, typhoons</small></a></li>
+<li><a href="macau-qa/topic-grand-prix.html">Macau Grand Prix<small>Dates, tickets, Guia Circuit, formulas</small></a></li>
+<li><a href="macau-qa/topic-heritage.html">Heritage &amp; History<small>Macau or Macao, UNESCO centre, Portuguese past</small></a></li>
+<li><a href="macau-qa/topic-casinos-shows.html">Casinos &amp; Shows<small>Resort-casinos, shows, nightlife. 21+ for casino floors</small></a></li>
+<li><a href="macau-qa/topic-culture-life.html">Culture &amp; Language<small>Language, safety, prices, etiquette, the internet</small></a></li>
+<li><a href="macau-qa/topic-living-working.html">Living &amp; Working<small>Work permits, jobs, rent, cost of living</small></a></li>
+<li><a href="macau-qa/topic-policy-future.html">Policy &amp; Future<small>One Country Two Systems, gaming law, Hengqin, GBA</small></a></li>
+<li><a href="itineraries/index.html">Itineraries<small>1, 2 and 3 days, heritage walk, food crawl</small></a></li>
+<li><a href="macao-history/timeline.html">Macao Timeline<small>1557 to today, the events that shaped Macao</small></a></li>
+<li><a href="essays/index.html">The To-Go Guy Essays<small>Long reads: history, policy, culture, film, food</small></a></li>
+<li><a href="sean/index.html">About Sean<small>The writer behind Macau Q&amp;A</small></a></li>
+    </ul>
+    <p class="mmenu-all"><a href="macau-qa.html">See all 100 questions &rarr;</a></p>
+  </div>
+</div>
+<button class="mmenu-open" id="mmenu-open" aria-label="Open menu" aria-controls="mmenu"><span></span><span></span><span></span></button>
+<script>
+(function(){var m=document.getElementById('mmenu'),o=document.getElementById('mmenu-open'),c=document.getElementById('mmenu-close');
+function set(v){m.setAttribute('aria-hidden',v?'false':'true');document.body.style.overflow=v?'hidden':'';if(v){var i=m.querySelector('input');setTimeout(function(){i.focus();},50);}}
+o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script>
+</body>
+</html>

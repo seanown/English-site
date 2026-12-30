@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/qa-v2.css">
 <link rel="stylesheet" href="css/airship.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Questions I am asked about Macao, living between places, and Chinese art and craft — answered once, kept in one place, and dated when an answer changes.">
@@ -70,13 +71,23 @@
     <a href="index.html" class="logo" style="text-decoration:none;">MACAU<span>Q&amp;A</span></a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
     <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+    <nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo" style="text-decoration:none;">MACAU<span>Q&amp;A</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+    <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
     <div class="nav-links">
-      <a href="macau-qa.html">Topics</a>
-      <a href="questions.html" class="active">All questions</a>
+      <form class="qa-navsearch" role="search" action="search.html" method="get"><input type="search" name="q" placeholder="Search Macao&hellip;" aria-label="Search Macao"></form>
+      <a href="macau-qa.html">Questions</a>
+      <a href="itineraries/index.html">Itineraries</a>
+      <a href="macao-history/index.html">History</a>
+      <a href="essays/index.html">Essays</a>
       <a href="about.html">About Sean</a>
-      <a href="portfolio.html">Sean&rsquo;s work</a>
-      <a href="https://macaotube.org/?utm_source=ownsean&utm_medium=referral&utm_campaign=video_entry" class="btn btn-accent" target="_blank" rel="noopener">Watch MacaoTube &rarr;</a>     
+      <a href="https://macaotube.org/?utm_source=ownsean&utm_medium=referral&utm_campaign=video_entry" class="btn btn-accent" target="_blank" rel="noopener">Watch MacaoTube &rarr;</a>
     </div>
+  </div>
+</nav>
+  </div>
   </div>
 </nav>
 
@@ -89,8 +100,8 @@
       <h1 class="display">The Same Questions, Answered Once</h1>
       <p style="max-width:680px;margin:0 0 20px;font-size:1.1rem;line-height:1.6;color:inherit;opacity:.9;">I was born in Taipei, grew up in the United States, worked in mainland China and in Macao, and have lived in Macao long enough that the same questions keep coming back. So I am keeping the answers here instead of starting from scratch every time.</p>
       <div class="hero-actions">
-        <a href="contact.html#contact" class="btn btn-accent">Send Me A Question</a>
-        <a href="conversations.html" class="btn btn-ghost">Conversations →</a>
+        <a href="sean/contact.html#contact" class="btn btn-accent">Send Me A Question</a>
+        <a href="sean/conversations.html" class="btn btn-ghost">Conversations →</a>
         <a href="macau-qa.html" class="btn btn-ghost">Macao Q&amp;A →</a>
       </div>
     </div>
@@ -180,7 +191,7 @@
   <div class="container">
     <h2 class="display">Ask It Once</h2>
     <p style="max-width:640px;margin:0 auto 24px;line-height:1.7;opacity:.9;">If a question keeps coming up, it belongs here. You can send yours through the contact page, and I will add it to the list.</p>
-    <a href="contact.html#contact" class="btn btn-primary">Send A Question</a>
+    <a href="sean/contact.html#contact" class="btn btn-primary">Send A Question</a>
   </div>
 </section>
 
@@ -195,12 +206,12 @@
       <div>
         <h4>Go</h4>
         <ul>
-          <li><a href="curated.html">Curated</a></li>
-          <li><a href="conversations.html">Conversations</a></li>
+          <li><a href="sean/curated.html">Curated</a></li>
+          <li><a href="sean/conversations.html">Conversations</a></li>
           <li><a href="questions.html">Questions</a></li>
-          <li><a href="insights.html">Insights</a></li>
-          <li><a href="speaking.html">Speaking</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="sean/insights.html">Insights</a></li>
+          <li><a href="sean/speaking.html">Speaking</a></li>
+          <li><a href="sean/contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
@@ -219,5 +230,38 @@
   <script src="js/site.js" defer></script>
   <script src="js/consent-banner.js" defer></script>
 
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mmenu-top container">
+    <a class="logo" href="index.html" style="text-decoration:none">MACAU<span>Q&amp;A</span></a>
+    <form role="search" action="search.html" method="get" class="mmenu-search"><input type="search" name="q" placeholder="Ask anything about Macao" aria-label="Search Macao"><button type="submit" aria-label="Search">&#9906;</button></form>
+    <button class="mmenu-close" id="mmenu-close" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="container mmenu-body">
+    <ul class="mmenu-cats">
+<li><a href="macau-qa/topic-getting-there.html">Getting Here<small>From Hong Kong by ferry or bridge, the airport, taxis</small></a></li>
+<li><a href="macau-qa/topic-entry-money.html">Visas &amp; Money<small>Passports, the pataca, Hong Kong dollars, mobile pay</small></a></li>
+<li><a href="macau-qa/topic-food.html">Food &amp; Drink<small>Egg tarts, pork chop buns, Macanese, street food</small></a></li>
+<li><a href="macau-qa/topic-festivals.html">Festivals &amp; What's On<small>Chinese New Year, fireworks, holidays, typhoons</small></a></li>
+<li><a href="macau-qa/topic-grand-prix.html">Macau Grand Prix<small>Dates, tickets, Guia Circuit, formulas</small></a></li>
+<li><a href="macau-qa/topic-heritage.html">Heritage &amp; History<small>Macau or Macao, UNESCO centre, Portuguese past</small></a></li>
+<li><a href="macau-qa/topic-casinos-shows.html">Casinos &amp; Shows<small>Resort-casinos, shows, nightlife. 21+ for casino floors</small></a></li>
+<li><a href="macau-qa/topic-culture-life.html">Culture &amp; Language<small>Language, safety, prices, etiquette, the internet</small></a></li>
+<li><a href="macau-qa/topic-living-working.html">Living &amp; Working<small>Work permits, jobs, rent, cost of living</small></a></li>
+<li><a href="macau-qa/topic-policy-future.html">Policy &amp; Future<small>One Country Two Systems, gaming law, Hengqin, GBA</small></a></li>
+<li><a href="itineraries/index.html">Itineraries<small>1, 2 and 3 days, heritage walk, food crawl</small></a></li>
+<li><a href="macao-history/timeline.html">Macao Timeline<small>1557 to today, the events that shaped Macao</small></a></li>
+<li><a href="essays/index.html">The To-Go Guy Essays<small>Long reads: history, policy, culture, film, food</small></a></li>
+<li><a href="sean/index.html">About Sean<small>The writer behind Macau Q&amp;A</small></a></li>
+    </ul>
+    <p class="mmenu-all"><a href="macau-qa.html">See all 100 questions &rarr;</a></p>
+  </div>
+</div>
+<button class="mmenu-open" id="mmenu-open" aria-label="Open menu" aria-controls="mmenu"><span></span><span></span><span></span></button>
+<script>
+(function(){var m=document.getElementById('mmenu'),o=document.getElementById('mmenu-open'),c=document.getElementById('mmenu-close');
+function set(v){m.setAttribute('aria-hidden',v?'false':'true');document.body.style.overflow=v?'hidden':'';if(v){var i=m.querySelector('input');setTimeout(function(){i.focus();},50);}}
+o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script>
 </body>
 </html>

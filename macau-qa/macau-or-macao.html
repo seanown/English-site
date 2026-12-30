@@ -94,13 +94,31 @@
     <a href="../index.html" class="logo" style="text-decoration:none;">MACAU<span>Q&amp;A</span></a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
     <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+    <nav class="nav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo" style="text-decoration:none;">MACAU<span>Q&amp;A</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+    <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
+    <nav class="nav">
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo" style="text-decoration:none;">MACAU<span>Q&amp;A</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+    <label for="nav-toggle" class="nav-burger" aria-label="Toggle menu"><span></span><span></span><span></span></label>
     <div class="nav-links">
-      <a href="../macau-qa.html" class="active">Topics</a>
-      <a href="../questions.html">All questions</a>
+      <form class="qa-navsearch" role="search" action="../search.html" method="get"><input type="search" name="q" placeholder="Search Macao&hellip;" aria-label="Search Macao"></form>
+      <a href="../macau-qa.html" class="active">Questions</a>
+      <a href="../itineraries/index.html">Itineraries</a>
+      <a href="../macao-history/index.html">History</a>
+      <a href="../essays/index.html">Essays</a>
       <a href="../about.html">About Sean</a>
-      <a href="../portfolio.html">Sean&rsquo;s work</a>
       <a href="https://macaotube.org/?utm_source=ownsean&utm_medium=referral&utm_campaign=video_entry" class="btn btn-accent" target="_blank" rel="noopener">Watch MacaoTube &rarr;</a>
     </div>
+  </div>
+</nav>
+  </div>
+  </div>
+</nav>
+  </div>
   </div>
 </nav>
 </div></header>
@@ -165,5 +183,38 @@
 <p><a href="../privacy.html">Privacy</a> &middot; <a href="../questions.html">All questions</a> &middot; <a href="https://macaotube.org/">MacaoTube</a> &middot; &copy; 2026 Sean Own</p>
 </div></footer>
 <script src="../js/consent-banner.js"></script>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mmenu-top container">
+    <a class="logo" href="../index.html" style="text-decoration:none">MACAU<span>Q&amp;A</span></a>
+    <form role="search" action="../search.html" method="get" class="mmenu-search"><input type="search" name="q" placeholder="Ask anything about Macao" aria-label="Search Macao"><button type="submit" aria-label="Search">&#9906;</button></form>
+    <button class="mmenu-close" id="mmenu-close" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="container mmenu-body">
+    <ul class="mmenu-cats">
+<li><a href="../macau-qa/topic-getting-there.html">Getting Here<small>From Hong Kong by ferry or bridge, the airport, taxis</small></a></li>
+<li><a href="../macau-qa/topic-entry-money.html">Visas &amp; Money<small>Passports, the pataca, Hong Kong dollars, mobile pay</small></a></li>
+<li><a href="../macau-qa/topic-food.html">Food &amp; Drink<small>Egg tarts, pork chop buns, Macanese, street food</small></a></li>
+<li><a href="../macau-qa/topic-festivals.html">Festivals &amp; What's On<small>Chinese New Year, fireworks, holidays, typhoons</small></a></li>
+<li><a href="../macau-qa/topic-grand-prix.html">Macau Grand Prix<small>Dates, tickets, Guia Circuit, formulas</small></a></li>
+<li><a href="../macau-qa/topic-heritage.html">Heritage &amp; History<small>Macau or Macao, UNESCO centre, Portuguese past</small></a></li>
+<li><a href="../macau-qa/topic-casinos-shows.html">Casinos &amp; Shows<small>Resort-casinos, shows, nightlife. 21+ for casino floors</small></a></li>
+<li><a href="../macau-qa/topic-culture-life.html">Culture &amp; Language<small>Language, safety, prices, etiquette, the internet</small></a></li>
+<li><a href="../macau-qa/topic-living-working.html">Living &amp; Working<small>Work permits, jobs, rent, cost of living</small></a></li>
+<li><a href="../macau-qa/topic-policy-future.html">Policy &amp; Future<small>One Country Two Systems, gaming law, Hengqin, GBA</small></a></li>
+<li><a href="../itineraries/index.html">Itineraries<small>1, 2 and 3 days, heritage walk, food crawl</small></a></li>
+<li><a href="../macao-history/timeline.html">Macao Timeline<small>1557 to today, the events that shaped Macao</small></a></li>
+<li><a href="../essays/index.html">The To-Go Guy Essays<small>Long reads: history, policy, culture, film, food</small></a></li>
+<li><a href="../sean/index.html">About Sean<small>The writer behind Macau Q&amp;A</small></a></li>
+    </ul>
+    <p class="mmenu-all"><a href="../macau-qa.html">See all 100 questions &rarr;</a></p>
+  </div>
+</div>
+<button class="mmenu-open" id="mmenu-open" aria-label="Open menu" aria-controls="mmenu"><span></span><span></span><span></span></button>
+<script>
+(function(){var m=document.getElementById('mmenu'),o=document.getElementById('mmenu-open'),c=document.getElementById('mmenu-close');
+function set(v){m.setAttribute('aria-hidden',v?'false':'true');document.body.style.overflow=v?'hidden':'';if(v){var i=m.querySelector('input');setTimeout(function(){i.focus();},50);}}
+o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script>
 </body>
 </html>

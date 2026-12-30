@@ -7,3 +7,135 @@
 
 [functions]
   directory = "netlify/functions"
+
+# ── 2026-12-31 架構重組：IP 層頁面搬到 /sean/（301） ──
+[[redirects]]
+  from = "/news.html"
+  to = "/sean/news.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/portfolio.html"
+  to = "/sean/portfolio.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/curated.html"
+  to = "/sean/curated.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/curated-01.html"
+  to = "/sean/curated-01.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conversations.html"
+  to = "/sean/conversations.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/speaking.html"
+  to = "/sean/speaking.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/insights.html"
+  to = "/sean/insights.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/research.html"
+  to = "/sean/research.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/contact.html"
+  to = "/sean/contact.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/article.html"
+  to = "/sean/article.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/16th-aef.html"
+  to = "/sean/16th-aef.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/eci-macau-ai-forum.html"
+  to = "/sean/eci-macau-ai-forum.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/eci.html"
+  to = "/sean/eci.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/global-influencer-festival.html"
+  to = "/sean/global-influencer-festival.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/gba-leadership.html"
+  to = "/sean/gba-leadership.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/bay-youth-ai.html"
+  to = "/sean/bay-youth-ai.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/capital-culture-civilisation.html"
+  to = "/sean/capital-culture-civilisation.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/data-valley.html"
+  to = "/sean/data-valley.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/dragon-corridor.html"
+  to = "/sean/dragon-corridor.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/macau-five-year-plan-3rd.html"
+  to = "/sean/macau-five-year-plan-3rd.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/mahbubani-49-questions.html"
+  to = "/sean/mahbubani-49-questions.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/new-retail-rails.html"
+  to = "/sean/new-retail-rails.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/thousand-brands.html"
+  to = "/sean/thousand-brands.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/westlake-university.html"
+  to = "/sean/westlake-university.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/wukong-culture.html"
+  to = "/sean/wukong-culture.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true

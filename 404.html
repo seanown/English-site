@@ -49,6 +49,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/qa-v2.css">
 <link rel="stylesheet" href="css/airship.css">
 <link rel="stylesheet" href="css/airship-site.css">
 </head>
@@ -84,24 +85,57 @@
     <a class="btn" href="/">Back to Home</a>
     <div class="links">
       <a href="/about.html">About</a> &nbsp;·&nbsp;
-      <a href="/portfolio.html">Work &amp; Ventures</a> &nbsp;·&nbsp;
-      <a href="/contact.html">Contact</a> &nbsp;·&nbsp;
+      <a href="/sean/portfolio.html"">Work &amp; Ventures</a> &nbsp;·&nbsp;
+      <a href="/sean/contact.html"">Contact</a> &nbsp;·&nbsp;
       <a href="/privacy.html">Privacy</a>
     </div>
 
     <div class="pop">
       <h2>Popular Destinations</h2>
       <div class="pop-grid">
-        <a href="/news.html"><small>Latest</small>News &amp; Press</a>
-        <a href="/global-influencer-festival.html"><small>Event</small>Global Chinese Influencer Festival</a>
-        <a href="/bay-youth-ai.html"><small>Event</small>Bay Youth AI Connects The World</a>
-        <a href="/gba-leadership.html"><small>Council</small>GBA E-Commerce Leadership</a>
-        <a href="/portfolio.html"><small>Ventures</small>Longyou · Silk · Cultural IP</a>
-        <a href="/speaking.html"><small>Bookings</small>Speaking Engagements</a>
+        <a href="/sean/news.html""><small>Latest</small>News &amp; Press</a>
+        <a href="/sean/global-influencer-festival.html""><small>Event</small>Global Chinese Influencer Festival</a>
+        <a href="/sean/bay-youth-ai.html""><small>Event</small>Bay Youth AI Connects The World</a>
+        <a href="/sean/gba-leadership.html""><small>Council</small>GBA E-Commerce Leadership</a>
+        <a href="/sean/portfolio.html""><small>Ventures</small>Longyou · Silk · Cultural IP</a>
+        <a href="/sean/speaking.html""><small>Bookings</small>Speaking Engagements</a>
       </div>
     </div>
   </div>
   <script src="js/site.js" defer></script>
   <script src="js/consent-banner.js" defer></script>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mmenu-top container">
+    <a class="logo" href="index.html" style="text-decoration:none">MACAU<span>Q&amp;A</span></a>
+    <form role="search" action="search.html" method="get" class="mmenu-search"><input type="search" name="q" placeholder="Ask anything about Macao" aria-label="Search Macao"><button type="submit" aria-label="Search">&#9906;</button></form>
+    <button class="mmenu-close" id="mmenu-close" aria-label="Close menu">&times;</button>
+  </div>
+  <div class="container mmenu-body">
+    <ul class="mmenu-cats">
+<li><a href="macau-qa/topic-getting-there.html">Getting Here<small>From Hong Kong by ferry or bridge, the airport, taxis</small></a></li>
+<li><a href="macau-qa/topic-entry-money.html">Visas &amp; Money<small>Passports, the pataca, Hong Kong dollars, mobile pay</small></a></li>
+<li><a href="macau-qa/topic-food.html">Food &amp; Drink<small>Egg tarts, pork chop buns, Macanese, street food</small></a></li>
+<li><a href="macau-qa/topic-festivals.html">Festivals &amp; What's On<small>Chinese New Year, fireworks, holidays, typhoons</small></a></li>
+<li><a href="macau-qa/topic-grand-prix.html">Macau Grand Prix<small>Dates, tickets, Guia Circuit, formulas</small></a></li>
+<li><a href="macau-qa/topic-heritage.html">Heritage &amp; History<small>Macau or Macao, UNESCO centre, Portuguese past</small></a></li>
+<li><a href="macau-qa/topic-casinos-shows.html">Casinos &amp; Shows<small>Resort-casinos, shows, nightlife. 21+ for casino floors</small></a></li>
+<li><a href="macau-qa/topic-culture-life.html">Culture &amp; Language<small>Language, safety, prices, etiquette, the internet</small></a></li>
+<li><a href="macau-qa/topic-living-working.html">Living &amp; Working<small>Work permits, jobs, rent, cost of living</small></a></li>
+<li><a href="macau-qa/topic-policy-future.html">Policy &amp; Future<small>One Country Two Systems, gaming law, Hengqin, GBA</small></a></li>
+<li><a href="itineraries/index.html">Itineraries<small>1, 2 and 3 days, heritage walk, food crawl</small></a></li>
+<li><a href="macao-history/timeline.html">Macao Timeline<small>1557 to today, the events that shaped Macao</small></a></li>
+<li><a href="essays/index.html">The To-Go Guy Essays<small>Long reads: history, policy, culture, film, food</small></a></li>
+<li><a href="sean/index.html">About Sean<small>The writer behind Macau Q&amp;A</small></a></li>
+    </ul>
+    <p class="mmenu-all"><a href="macau-qa.html">See all 100 questions &rarr;</a></p>
+  </div>
+</div>
+<button class="mmenu-open" id="mmenu-open" aria-label="Open menu" aria-controls="mmenu"><span></span><span></span><span></span></button>
+<script>
+(function(){var m=document.getElementById('mmenu'),o=document.getElementById('mmenu-open'),c=document.getElementById('mmenu-close');
+function set(v){m.setAttribute('aria-hidden',v?'false':'true');document.body.style.overflow=v?'hidden':'';if(v){var i=m.querySelector('input');setTimeout(function(){i.focus();},50);}}
+o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+</script>
 </body>
 </html>
