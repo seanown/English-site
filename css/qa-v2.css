@@ -192,3 +192,4 @@
 .story-img{flex:0 0 180px;width:180px;height:180px;object-fit:cover;border-radius:50%;border:2px solid #d4af6e}
 .story-body{flex:1}
 @media(max-width:640px){.story{flex-direction:column}.story-img{flex-basis:auto;width:130px;height:130px}}
+.display-sub{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.1rem,2vw,1.5rem);color:#d4af6e;margin:-.4rem 0 1.2rem;letter-spacing:.02em}
