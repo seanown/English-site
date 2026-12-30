@@ -48,9 +48,9 @@
     return false;
   }
 
-  if (injectedTagPresent()) {
-    // 注入的 tag 會自己送 page_view（且在 consent default 之後執行，仍受同意設定約束）
-  } else {
+  // 本檔在注入的 tag 之前解析，當下還看不到它，所以等 DOM 解析完再判斷。
+  function boot() {
+    if (injectedTagPresent()) return; // 注入的 tag 會自己送 page_view，仍受上方 consent 設定約束
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -60,6 +60,11 @@
       page_title: document.title,
       page_path: location.pathname + location.search
     });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 
   // ── 4. 同意更新機制 ──
