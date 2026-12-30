@@ -187,3 +187,8 @@
 .mmenu-sub a:hover{text-decoration:underline}
 .mmenu-foot{padding:1.5rem 0 4rem;font-size:.95rem;opacity:.8}
 .mmenu-foot a{color:inherit;text-decoration:none}.mmenu-foot a:hover{color:#d4af6e}
+
+.story{display:flex;gap:2rem;align-items:flex-start}
+.story-img{flex:0 0 180px;width:180px;height:180px;object-fit:cover;border-radius:50%;border:2px solid #d4af6e}
+.story-body{flex:1}
+@media(max-width:640px){.story{flex-direction:column}.story-img{flex-basis:auto;width:130px;height:130px}}
