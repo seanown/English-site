@@ -52,7 +52,7 @@
     <div class="story-body">
     <h2 class="story-h">People come to Macao expecting a casino town.</h2>
     <p>It is. It is also a lot more than that.</p>
-    <p>I moved to Macao with my wife. We got married, started a family here, and have spent the past 13 years exploring the city together. We found a place small enough that you still know your neighbourhood, connected enough to reach anywhere in Asia in an hour, and safe enough to raise a child without worry. In many ways it is a great place to raise a kid.</p>
+    <p>I moved to Macao with my wife. We got married, started a family here, and have spent the past 13 years exploring the city together. We found a place small enough that you still know your neighbourhood, well connected, with Hong Kong, Zhuhai, Shenzhen and the rest of the Greater Bay Area only a few hours away, and safe enough to raise a child without worry. In many ways it is a great place to raise a kid.</p>
     <p>This site is the notebook I wish I had when we arrived: straight answers about getting here, eating well, living here and understanding how Macao works, with my own take where it helps.</p>
     <p class="story-sig">&mdash; Sean Own, Macao</p>
     </div>
@@ -203,9 +203,10 @@
 </div>
 <button class="mmenu-open" id="mmenu-open" aria-label="Open menu" aria-controls="mmenu"><span></span><span></span><span></span></button>
 <script>
-(function(){
-  var f=document.querySelector('.qa-search'); if(f){f.addEventListener('submit',function(e){e.preventDefault(); location.href='search.html?q='+encodeURIComponent(document.getElementById('q-search').value);});}
-})();
+(function(){var m=document.getElementById('mmenu'),o=document.getElementById('mmenu-open'),c=document.getElementById('mmenu-close');
+function set(v){m.setAttribute('aria-hidden',v?'false':'true');document.body.style.overflow=v?'hidden':'';var b=document.querySelector('.consent-banner');if(b&&!b.closest('#mmenu'))b.style.display=v?'none':'';if(v){var i=m.querySelector('input');setTimeout(function(){i.focus();},50);}}
+o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script><!--/MMENU-->
 </body>
 </html>
