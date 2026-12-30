@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /search.html
 
-Sitemap: https://meetmacao.com/sitemap.xml
+Sitemap: https://www.meetmacao.com/sitemap.xml

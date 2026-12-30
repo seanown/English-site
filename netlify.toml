@@ -10,55 +10,45 @@
 
 [[redirects]]
   from = "https://meetmacao.net/*"
-  to = "https://meetmacao.com/:splat"
+  to = "https://www.meetmacao.com/:splat"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.meetmacao.net/*"
-  to = "https://meetmacao.com/:splat"
+  to = "https://www.meetmacao.com/:splat"
   status = 301
   force = true
 [[redirects]]
   from = "https://meetmacao.org/*"
-  to = "https://meetmacao.com/:splat"
+  to = "https://www.meetmacao.com/:splat"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.meetmacao.org/*"
-  to = "https://meetmacao.com/:splat"
-  status = 301
-  force = true
-[[redirects]]
-  from = "https://www.meetmacao.com/*"
-  to = "https://meetmacao.com/:splat"
+  to = "https://www.meetmacao.com/:splat"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://meetmacao.info/*"
-  to = "https://meetmacao.com/:splat"
+  to = "https://www.meetmacao.com/:splat"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.meetmacao.info/*"
-  to = "https://meetmacao.com/:splat"
+  to = "https://www.meetmacao.com/:splat"
   status = 301
   force = true
 
 # ── 2026-12-31 主站改為 meetmacao.com；ownsean.com 全站 301 ──
 [[redirects]]
   from = "https://ownsean.com/*"
-  to = "https://meetmacao.com/:splat"
+  to = "https://www.meetmacao.com/:splat"
   status = 301
   force = true
 [[redirects]]
   from = "https://www.ownsean.com/*"
-  to = "https://meetmacao.com/:splat"
-  status = 301
-  force = true
-[[redirects]]
-  from = "https://www.meetmacao.com/*"
-  to = "https://meetmacao.com/:splat"
+  to = "https://www.meetmacao.com/:splat"
   status = 301
   force = true
 

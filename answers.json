@@ -1,5 +1,5 @@
 {
-  "site": "https://meetmacao.com",
+  "site": "https://www.meetmacao.com",
   "generated": "2026-11-30",
   "totalQuestions": 46,
   "published": 8,
@@ -7,7 +7,7 @@
     {
       "id": "Q20",
       "question": "What Language Is Spoken in Macau?",
-      "url": "https://meetmacao.com/macau-qa/what-languages-are-spoken-in-macao.html",
+      "url": "https://www.meetmacao.com/macau-qa/what-languages-are-spoken-in-macao.html",
       "category": "language-culture",
       "shortAnswer": "Chinese and Portuguese are Macao's two official languages under Article 9 of the Macao SAR Basic Law. Cantonese is what you hear in daily life; English is common in tourism and hotels but has no official status.",
       "kind": "factual",
@@ -28,7 +28,7 @@
     {
       "id": "Q18",
       "question": "What's the Difference Between Hong Kong and Macau?",
-      "url": "https://meetmacao.com/macau-qa/difference-between-hong-kong-and-macao.html",
+      "url": "https://www.meetmacao.com/macau-qa/difference-between-hong-kong-and-macao.html",
       "category": "visiting-entry",
       "shortAnswer": "Both are Special Administrative Regions of China and neither is part of the other. Macao was returned by Portugal on 20 December 1999 and keeps Portuguese as a co-official language; Hong Kong has its own separate history, legal system and co-official language.",
       "kind": "factual",
@@ -49,7 +49,7 @@
     {
       "id": "Q23",
       "question": "What's the Best Time to Visit Macau?",
-      "url": "https://meetmacao.com/macau-qa/best-time-to-visit-macao.html",
+      "url": "https://www.meetmacao.com/macau-qa/best-time-to-visit-macao.html",
       "category": "practicalities",
       "shortAnswer": "October and November. The Macao Government Tourism Office names these as the ideal months, with mild temperatures and dry weather. The rainy season runs from May to September and typhoon season from May to November.",
       "kind": "official-figures",
@@ -70,7 +70,7 @@
     {
       "id": "Q26",
       "question": "How Do I Get Around Macau Easily?",
-      "url": "https://meetmacao.com/macau-qa/getting-around-macao.html",
+      "url": "https://www.meetmacao.com/macau-qa/getting-around-macao.html",
       "category": "practicalities",
       "shortAnswer": "Walk the historic centre, use public buses and the light rail for longer jumps, and take a taxi when the weather turns. MGTO notes that when tropical cyclone signal No. 8 or above is hoisted, public buses and the light rail are suspended.",
       "kind": "editorial-plus-official",
@@ -91,7 +91,7 @@
     {
       "id": "Q24",
       "question": "How Many Days Should I Spend in Macau?",
-      "url": "https://meetmacao.com/macau-qa/how-many-days-in-macao.html",
+      "url": "https://www.meetmacao.com/macau-qa/how-many-days-in-macao.html",
       "category": "visiting-entry",
       "shortAnswer": "Two to three full days. One day covers the historic centre only; a second adds Taipa and Coloane; a third leaves room for food, a museum and the walk you did not plan.",
       "kind": "editorial",
@@ -108,7 +108,7 @@
     {
       "id": "Q40",
       "question": "What Should First-Time Visitors Know About Macau?",
-      "url": "https://meetmacao.com/macau-qa/first-time-visitors-macao.html",
+      "url": "https://www.meetmacao.com/macau-qa/first-time-visitors-macao.html",
       "category": "visiting-entry",
       "shortAnswer": "Expect a walkable city with two official languages, bilingual street signs, a dense historic centre and a real typhoon season. Check the weather signal before travelling between May and November, and do not assume the city is an extension of Hong Kong.",
       "kind": "editorial-plus-official",
@@ -133,7 +133,7 @@
     {
       "id": "Q17",
       "question": "Why Should I Visit Macau Instead of Hong Kong?",
-      "url": "https://meetmacao.com/macau-qa/why-visit-macao-instead-of-hong-kong.html",
+      "url": "https://www.meetmacao.com/macau-qa/why-visit-macao-instead-of-hong-kong.html",
       "category": "visiting-entry",
       "shortAnswer": "It is not a substitute, it is a different city. Come to Macao for a walkable Sino-Portuguese historic centre, Chinese-Portuguese bilingual public life and a scale that lets you see a lot on foot.",
       "kind": "editorial",
@@ -154,7 +154,7 @@
     {
       "id": "B5",
       "question": "Food and Dining Guide for Visitors",
-      "url": "https://meetmacao.com/macau-qa/food-and-dining-in-macao.html",
+      "url": "https://www.meetmacao.com/macau-qa/food-and-dining-in-macao.html",
       "category": "language-culture",
       "shortAnswer": "Macanese food is a Chinese-Portuguese table, not a fusion trend. Start with a morning dim sum (飲茶, literally drinking tea, i.e. having dim sum) and 一盅兩件 (a pot of tea with two baskets of dim sum), then look for Macanese dishes that carry Portuguese names and local ingredients.",
       "kind": "editorial",
