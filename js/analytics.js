@@ -34,14 +34,33 @@
   if (saved === 'granted') setConsent('granted');
   if (saved === 'denied') setConsent('denied');
 
-  // ── 3. 載入 gtag.js ──
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-  document.head.appendChild(s);
-
+  // ── 3. 載入 gtag.js（避免重複計算 page_view）──
+  // 線上主機曾在 </head> 前注入另一段 Google tag；兩個 config 會各送一次 page_view。
+  // 對策：本檔的 config 一律 send_page_view:false，由 injectedTagPresent() 判斷由誰送。
   gtag('js', new Date());
-  gtag('config', GA_ID, { anonymize_ip: true });
+  gtag('config', GA_ID, { anonymize_ip: true, send_page_view: false });
+
+  function injectedTagPresent() {
+    var scripts = document.getElementsByTagName('script');
+    for (var i = 0; i < scripts.length; i++) {
+      if (scripts[i].src && scripts[i].src.indexOf('googletagmanager.com/gtag/js') !== -1) return true;
+    }
+    return false;
+  }
+
+  if (injectedTagPresent()) {
+    // 注入的 tag 會自己送 page_view（且在 consent default 之後執行，仍受同意設定約束）
+  } else {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    gtag('event', 'page_view', {
+      page_location: location.href,
+      page_title: document.title,
+      page_path: location.pathname + location.search
+    });
+  }
 
   // ── 4. 同意更新機制 ──
   window.updateConsent = function (choice) {
