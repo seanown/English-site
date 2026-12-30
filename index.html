@@ -121,7 +121,7 @@
 <a class="nchip" href="sean/wukong-culture.html"><small>Culture</small>When a videogame becomes cultural diplomacy</a>
 <a class="nchip" href="sean/dragon-corridor.html"><small>Policy</small>Six little dragons and the experience economy</a>
 <a class="nchip" href="sean/mahbubani-49-questions.html"><small>World</small>Mahbubani in 49 questions</a>
-<a class="nchip" href="essays/index.html"><small>Essays</small>All essays by Sean</a>
+<a class="nchip" href="essays/index.html"><small>Essays on Macao</small>All essays on Macao by Sean</a>
   </div></div></section>
 
 <section class="container sec">
@@ -175,7 +175,7 @@
 <div><h4>New to Meet Macao?</h4><ul><li><a href="index.html">Home</a></li><li><a href="macau-qa.html">All questions</a></li><li><a href="search.html">Search</a></li><li><a href="about.html">About Sean</a></li></ul></div>
 <div><h4>Coming to Macao?</h4><ul><li><a href="macau-qa/topic-getting-there.html">Getting here</a></li><li><a href="macau-qa/topic-entry-money.html">Visas &amp; money</a></li><li><a href="macau-qa/topic-festivals.html">Festivals &amp; events</a></li><li><a href="itineraries/index.html">Itineraries</a></li></ul></div>
 <div><h4>Already in Macao?</h4><ul><li><a href="macau-qa/topic-food.html">Food &amp; drink</a></li><li><a href="macau-qa/topic-culture-life.html">Culture &amp; daily life</a></li><li><a href="macau-qa/topic-living-working.html">Living &amp; working</a></li><li><a href="macau-qa/topic-policy-future.html">Policy &amp; future</a></li></ul></div>
-<div><h4>More</h4><ul><li><a href="macau-qa/topic-heritage.html">Heritage &amp; history</a></li><li><a href="macao-history/timeline.html">Macao timeline</a></li><li><a href="essays/index.html">Essays by Sean</a></li><li><a href="macau-qa/topic-grand-prix.html">Macau Grand Prix</a></li></ul></div>
+<div><h4>More</h4><ul><li><a href="macau-qa/topic-heritage.html">Heritage &amp; history</a></li><li><a href="macao-history/timeline.html">Macao timeline</a></li><li><a href="essays/index.html">Essays on Macao</a></li><li><a href="macau-qa/topic-grand-prix.html">Macau Grand Prix</a></li></ul></div>
 <div><h4>Connect</h4><ul><li><a href="sean/contact.html">Contact Sean</a></li><li><a href="https://macaotube.org/">MacaoTube (videos)</a></li><li><a href="https://seanown.org/">seanown.org (Chinese)</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
 </div><p class="bf-c">&copy; 2026 Meet Macao &middot; Macau Q&amp;A by Sean Own &middot; Macao, China</p></footer>
 <script src="js/consent-banner.js"></script>
@@ -195,7 +195,7 @@
 <li><a class="mmenu-cat" href="macau-qa/topic-living-working.html">Living &amp; Working<small>Work permits, jobs, rent and cost of living</small></a><p class="mmenu-sub"><a href="macau-qa/topic-living-working.html">Living &amp; working questions</a></p></li>
 <li><a class="mmenu-cat" href="macau-qa/topic-policy-future.html">Policy &amp; Future<small>One Country Two Systems, the gaming law, Hengqin, the GBA</small></a><p class="mmenu-sub"><a href="macau-qa/topic-policy-future.html">Policy &amp; future questions</a></p></li>
 <li><a class="mmenu-cat" href="macau-qa.html">Macau Q&amp;A<small>All 100 questions, answered in one place</small></a><p class="mmenu-sub"><a href="macau-qa.html">All questions</a></p></li>
-<li><a class="mmenu-cat" href="essays/index.html">Essays by Sean<small>Long reads on history, policy, film and food</small></a><p class="mmenu-sub"><a href="essays/index.html">Essays</a></p></li>
+<li><a class="mmenu-cat" href="essays/index.html">Essays on Macao<small>The longer stories behind the answers: history, policy, film, food</small></a><p class="mmenu-sub"><a href="essays/index.html">Essays on Macao by Sean</a></p></li>
 <li><a class="mmenu-cat" href="https://macaotube.org/">Watch MacaoTube<small>The best videos about Macao, sorted by topic</small></a><p class="mmenu-sub"><a href="https://macaotube.org/">macaotube.org</a></p></li>
     </ul>
     <p class="mmenu-foot"><a href="sean/index.html">About Sean</a> &middot; <a href="sean/contact.html">Contact</a> &middot; <a href="privacy.html">Privacy</a></p>
@@ -203,10 +203,9 @@
 </div>
 <button class="mmenu-open" id="mmenu-open" aria-label="Open menu" aria-controls="mmenu"><span></span><span></span><span></span></button>
 <script>
-(function(){var m=document.getElementById('mmenu'),o=document.getElementById('mmenu-open'),c=document.getElementById('mmenu-close');
-function set(v){m.setAttribute('aria-hidden',v?'false':'true');document.body.style.overflow=v?'hidden':'';var b=document.querySelector('.consent-banner');if(b&&!b.closest('#mmenu'))b.style.display=v?'none':'';if(v){var i=m.querySelector('input');setTimeout(function(){i.focus();},50);}}
-o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+(function(){
+  var f=document.querySelector('.qa-search'); if(f){f.addEventListener('submit',function(e){e.preventDefault(); location.href='search.html?q='+encodeURIComponent(document.getElementById('q-search').value);});}
+})();
 </script><!--/MMENU-->
 </body>
 </html>
