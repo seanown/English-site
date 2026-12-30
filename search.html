@@ -83,10 +83,10 @@
       var a=document.createElement('a'); a.href=it.u; var c=cat(it.u);
       var im=document.createElement('div'); im.className='rc-img '+c[0]; im.innerHTML='<span>'+c[1]+'</span>';
       var b=document.createElement('div'); b.className='rc-body';
-      var cl=document.createElement('p'); cl.className='rc-cat'; cl.textContent=it.y==='Question'?'Planned answer':(it.y==='Answer'?'Answered':it.y);
+      var cl=document.createElement('p'); cl.className='rc-cat'; cl.textContent=it.y==='Question'?'Planned answer':(it.y==='Answer'?'Answered':it.y));
       var t=document.createElement('p'); t.className='rc-title'; t.textContent=it.t;
-      b.appendChild(cl); b.appendChild(t);
-      if(it.d){var d=document.createElement('p'); d.className='rc-snip'; d.textContent=it.d.slice(0,120); b.appendChild(d);}
+      var cl=document.createElement('p'); cl.className='rc-cat'; cl.textContent=it.a?'Quick answer':(it.y==='Question'?'Planned answer':(it.y==='Answer'?'Answered':it.y));
+      
       a.appendChild(im); a.appendChild(b); li.appendChild(a); out.appendChild(li);});
     if(!hits.length){var li=document.createElement('li'); li.innerHTML='No match yet. It may be planned: <a href="macau-qa.html#all">see all 100 questions</a>.'; out.appendChild(li);}
     history.replaceState(null,'','?q='+encodeURIComponent(v));

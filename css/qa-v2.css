@@ -96,3 +96,4 @@
 .rc-title{margin:0;font-weight:700;font-size:1.1rem;line-height:1.35;text-transform:none!important;letter-spacing:0!important}
 .rc-snip{margin:.5rem 0 0;font-size:.9rem;opacity:.7}
 .qa-pill#q-count{display:inline-block;width:auto}
+.rc-ans{margin:.6rem 0 0;padding:.6rem .8rem;border-left:3px solid #d4af6e;background:rgba(212,175,110,.07);font-size:.92rem;line-height:1.5}
