@@ -17,8 +17,9 @@ GOLD = (253, 181, 21)
 WHITE = (255, 255, 255)
 SOFT = (200, 214, 230)
 
-FB = "C:/Windows/Fonts/arialbd.ttf"
-FR = "C:/Windows/Fonts/arial.ttf"
+import os
+FB = next(f for f in ("C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf") if os.path.exists(f))
+FR = next(f for f in ("C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf") if os.path.exists(f))
 
 W, H = 1200, 630
 
@@ -44,6 +45,7 @@ PAGES = {
     "data-valley": "Inside the Province's Data Backbone",
     "wukong-culture": "When a Videogame Becomes Cultural Diplomacy",
     "mahbubani-49-questions": "Mahbubani in 49 Questions: The China–US Rivalry",
+    "macau-qa": "Macao, Answered Directly",
 }
 
 def wrap(text, font, max_w):
