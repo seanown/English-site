@@ -8,6 +8,23 @@
 [functions]
   directory = "netlify/functions"
 
+# ── 2026-12-31 主站改為 meetmacao.com；ownsean.com 全站 301 ──
+[[redirects]]
+  from = "https://ownsean.com/*"
+  to = "https://meetmacao.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.ownsean.com/*"
+  to = "https://meetmacao.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.meetmacao.com/*"
+  to = "https://meetmacao.com/:splat"
+  status = 301
+  force = true
+
 # ── 2026-12-31 架構重組：IP 層頁面搬到 /sean/（301） ──
 [[redirects]]
   from = "/news.html"
