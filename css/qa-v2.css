@@ -216,3 +216,24 @@
 .home-map .hm-zones{list-style:none;padding:0;margin:.8rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem;font-size:.92rem}
 .home-map .hm-zones a{color:#f3e6c8;font-family:Cinzel,serif;letter-spacing:.04em}.home-map .hm-zones span{display:block;font-size:.85rem;opacity:.75;margin-top:.1em}
 @media (max-width:720px){.home-map{grid-template-columns:1fr}}
+
+/* ===== Calendar page (macao-events-calendar.html) ===== */
+.cal-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 0;margin:1rem 0 0;background:linear-gradient(#0e1430 70%,rgba(14,20,48,0))}
+.cal-nav a{font-family:Cinzel,serif;font-size:.82rem;letter-spacing:.06em;padding:.3rem .7rem;border:1px solid rgba(212,175,110,.45);border-radius:999px;color:#f3e6c8;text-decoration:none}
+.cal-nav a:hover,.cal-nav a:focus-visible{background:#d4af6e;color:#0e1430}
+.cal-m{border-top:1px solid rgba(212,175,110,.3);margin-top:2rem;padding-top:1.4rem;scroll-margin-top:4rem}
+.cal-mh{display:flex;align-items:baseline;gap:.8rem}
+.cal-num{font-family:Cinzel,serif;color:#d4af6e;font-size:1.1rem;letter-spacing:.08em}
+.cal-mh h2{margin:0}
+.cal-mh h2 span{font-family:Cinzel,serif;font-size:.6em;color:rgba(243,230,200,.6);margin-left:.4rem;letter-spacing:.06em}
+.cal-wx{margin:.5rem 0 1rem;font-style:italic;opacity:.85}
+.cal-hol{list-style:none;padding:0;margin:0 0 1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem}
+.cal-hol li{background:rgba(212,175,110,.08);border:1px solid rgba(212,175,110,.3);border-radius:10px;padding:.6rem .8rem;font-size:.93rem}
+.cal-hol li span{display:block;color:#d4af6e;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.15rem}
+.cal-hol li small{display:block;opacity:.7;margin-top:.2rem;font-size:.82rem}
+.cal-ev{background:rgba(255,255,255,.04);border:1px solid rgba(212,175,110,.35);border-radius:14px;padding:1rem 1.2rem;margin:0 0 .8rem}
+.cal-ev h3{margin:0 0 .45rem;font-size:1.08rem;line-height:1.35}
+.cal-ev p{font-size:.96rem;line-height:1.6;margin:0 0 .5rem}
+.ev-fix{background:rgba(143,154,196,.3);color:#dfe4f5}
+.cal-tip{margin:.9rem 0 0;padding:.9rem 1.1rem;border-left:3px solid #d4af6e;background:rgba(212,175,110,.06);border-radius:0 10px 10px 0;font-style:italic}
+.cal-tip span{display:block;font-style:normal;font-family:Cinzel,serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#d4af6e;margin-bottom:.3rem}
