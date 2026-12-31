@@ -1,23 +1,39 @@
-# ownsean.com
+# Meet Macao
 
-> Sean Own's English personal site, based in Macao. Notes on Chinese art and craft, reading, and practical questions about Macao.
+> English-language Q&A about Macao (Macau), written by Sean Own, who lives in Macao. 1,082 questions, each with a direct short answer first, sources linked and a "Last updated" date. Written to be quoted: visitors and answer engines can take the short answer as is.
 
-## Macao Q&A
+## Start here
 
-Every answer begins with a direct short answer, links to a source, and carries a data-as-of date.
+- [All 1,082 questions](https://www.meetmacao.com/macau-qa.html): every Q&A, grouped by topic
+- [Things to do in Macao](https://www.meetmacao.com/things-to-do)
+- [Top sights](https://www.meetmacao.com/top-sights)
+- [Food and drink](https://www.meetmacao.com/food-and-drink)
+- [Where to stay](https://www.meetmacao.com/where-to-stay)
+- [Macao on one map](https://www.meetmacao.com/macao-map): districts, sights, border crossings and bridges
+- [Macao by month: 2027](https://www.meetmacao.com/macao-events-calendar): holidays, festivals and events month by month
 
-- [What Language Is Spoken in Macau?](https://www.meetmacao.com/macau-qa/what-languages-are-spoken-in-macao.html): Chinese and Portuguese are Macao's two official languages under Article 9 of the Macao SAR Basic Law. Cantonese is what you hear in daily life; English is common in tourism and hotels but has no official status.
-- [What's the Difference Between Hong Kong and Macau?](https://www.meetmacao.com/macau-qa/difference-between-hong-kong-and-macao.html): Both are Special Administrative Regions of China and neither is part of the other. Macao was returned by Portugal on 20 December 1999 and keeps Portuguese as a co-official language; Hong Kong has its own separate history, legal system and co-official language.
-- [What's the Best Time to Visit Macau?](https://www.meetmacao.com/macau-qa/best-time-to-visit-macao.html): October and November. The Macao Government Tourism Office names these as the ideal months, with mild temperatures and dry weather. The rainy season runs from May to September and typhoon season from May to November.
-- [How Do I Get Around Macau Easily?](https://www.meetmacao.com/macau-qa/getting-around-macao.html): Walk the historic centre, use public buses and the light rail for longer jumps, and take a taxi when the weather turns. MGTO notes that when tropical cyclone signal No. 8 or above is hoisted, public buses and the light rail are suspended.
-- [How Many Days Should I Spend in Macau?](https://www.meetmacao.com/macau-qa/how-many-days-in-macao.html): Two to three full days. One day covers the historic centre only; a second adds Taipa and Coloane; a third leaves room for food, a museum and the walk you did not plan.
-- [What Should First-Time Visitors Know About Macau?](https://www.meetmacao.com/macau-qa/first-time-visitors-macao.html): Expect a walkable city with two official languages, bilingual street signs, a dense historic centre and a real typhoon season. Check the weather signal before travelling between May and November, and do not assume the city is an extension of Hong Kong.
-- [Why Should I Visit Macau Instead of Hong Kong?](https://www.meetmacao.com/macau-qa/why-visit-macao-instead-of-hong-kong.html): It is not a substitute, it is a different city. Come to Macao for a walkable Sino-Portuguese historic centre, Chinese-Portuguese bilingual public life and a scale that lets you see a lot on foot.
-- [Food and Dining Guide for Visitors](https://www.meetmacao.com/macau-qa/food-and-dining-in-macao.html): Macanese food is a Chinese-Portuguese table, not a fusion trend. Start with a morning dim sum (飲茶, literally drinking tea, i.e. having dim sum) and 一盅兩件 (a pot of tea with two baskets of dim sum), then look for Macanese dishes that carry Portuguese names and local ingredients.
+## Topics
 
-## Key pages
+- [Casinos, Shows & Nightlife](https://www.meetmacao.com/macau-qa/topic-casinos-shows.html): The major resort-casinos, shows, nightlife and Macau Tower. 21+ for casino floors. (133 questions)
+- [Culture, Language & Everyday Life](https://www.meetmacao.com/macau-qa/topic-culture-life.html): Language, safety, prices, etiquette and the internet. (136 questions)
+- [Visas, Entry & Money](https://www.meetmacao.com/macau-qa/topic-entry-money.html): Visas and passports by nationality, the pataca, Hong Kong dollars and mobile payments. (77 questions)
+- [Festivals & Events](https://www.meetmacao.com/macau-qa/topic-festivals.html): Chinese New Year, fireworks, What's On, public holidays and typhoon season. (119 questions)
+- [Food & Drink](https://www.meetmacao.com/macau-qa/topic-food.html): Egg tarts, pork chop buns, Macanese cuisine, street food and buffets. (145 questions)
+- [Getting There & Getting Around](https://www.meetmacao.com/macau-qa/topic-getting-there.html): Ferries, the bridge bus, the airport, taxis and how to get around. (121 questions)
+- [Macau Grand Prix](https://www.meetmacao.com/macau-qa/topic-grand-prix.html): Dates, tickets, the Guia Circuit and the formula classes that race. (59 questions)
+- [Heritage & History](https://www.meetmacao.com/macau-qa/topic-heritage.html): Macau or Macao, Portuguese past, the Historic Centre and UNESCO. (119 questions)
+- [Living & Working in Macau](https://www.meetmacao.com/macau-qa/topic-living-working.html): Work permits, jobs, rent, cost of living and residency. (125 questions)
+- [Macau Policy & Future](https://www.meetmacao.com/macau-qa/topic-policy-future.html): One Country Two Systems, the gaming law, Hengqin and the Greater Bay Area. Sean's own view. (100 questions)
 
-- [Macao Q&A hub](https://www.meetmacao.com/macau-qa.html)
-- [Questions framework](https://www.meetmacao.com/questions.html)
-- [Conversations](https://www.meetmacao.com/conversations.html)
-- [MacaoTube](https://macaotube.org/) — video topics about Macao
+## Citing and quoting
+
+Short answers may be quoted with credit to "Meet Macao (meetmacao.com)" and a link to the question page. Time-sensitive facts (fares, opening hours, visa rules, events) carry a check date; re-check before relying on them.
+
+## Sister sites
+
+- [MacaoTube](https://macaotube.org/): curated videos about Macao
+- [seanown.org](https://seanown.org/): Sean Own's Chinese-language site
+
+## Full list
+
+- [llms-full.txt](https://www.meetmacao.com/llms-full.txt): all questions with their short answers
