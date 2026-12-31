@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Search Macao &mdash; Meet Macao</title>
+<title>Ask anything about Macao &mdash; instant answers | Meet Macao</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -11,11 +11,11 @@
 <link rel="stylesheet" href="css/airship.css">
 <link rel="stylesheet" href="css/qa-v2.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="description" content="Search every question, answer, itinerary, timeline entry and essay about Macao (Macau).">
+<meta name="description" content="Ask anything about Macao (Macau): visas, ferries, food, festivals, days needed, free things to do. Instant short answers, detail only when you want it.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meet Macao">
-<meta property="og:title" content="Search Macao &mdash; Meet Macao">
-<meta property="og:description" content="Search every question, answer, itinerary, timeline entry and essay about Macao (Macau).">
+<meta property="og:title" content="Ask anything about Macao &mdash; instant answers | Meet Macao">
+<meta property="og:description" content="Ask anything about Macao (Macau): visas, ferries, food, festivals, days needed, free things to do. Instant short answers, detail only when you want it.">
 <meta property="og:image" content="https://www.meetmacao.com/img/og/macau-qa.jpg">
 <meta property="og:url" content="https://www.meetmacao.com/search.html">
 <link rel="canonical" href="https://www.meetmacao.com/search.html">
@@ -34,53 +34,81 @@
 <main class="container">
 <article class="qa-topic">
   <p class="eyebrow">Meet Macao</p>
-  <h1 class="display">Search Macao</h1>
-  <p class="lede">Type a question or a word: visa, ferry, egg tart, Grand Prix, Chinese New Year, rent. We search 263 entries: questions, answers, itineraries, the timeline and the essays.</p>
+  <h1 class="display">Ask anything about Macao</h1>
+  <p class="lede">Type the question the way you would say it to a friend: &ldquo;do I need a visa&rdquo;, &ldquo;egg tart&rdquo;, &ldquo;rainy day with kids&rdquo;. You get the short answer straight away, and open it only if you want the detail.</p>
   <form class="qa-search" role="search" onsubmit="return false;">
     <label for="q-search" class="sr-only">Search</label>
     <input id="q-search" type="search" placeholder="Ask anything about Macao&hellip;" autocomplete="off" autofocus>
   </form>
+  <section id="q-answer" class="qa-instant" aria-live="polite" hidden></section>
   <p class="qa-pill" id="q-count"></p>
   <ul id="q-results" class="qa-results" aria-live="polite"></ul>
   <section class="qa-note"><h2>Try one of these</h2>
-    <p><a href="?q=visa">visa</a> &middot; <a href="?q=ferry+hong+kong">ferry hong kong</a> &middot; <a href="?q=egg+tart">egg tart</a> &middot; <a href="?q=grand+prix">grand prix</a> &middot; <a href="?q=chinese+new+year">chinese new year</a> &middot; <a href="?q=rent">rent</a> &middot; <a href="?q=casino">casino</a> &middot; <a href="?q=portuguese">portuguese</a></p>
+    <p><a href="?q=visa">do I need a visa</a> &middot; <a href="?q=hong+kong+to+macau">Hong Kong to Macau</a> &middot; <a href="?q=egg+tart">egg tart</a> &middot; <a href="?q=rainy+day+kids">rainy day with kids</a> &middot; <a href="?q=grand+prix">Grand Prix</a> &middot; <a href="?q=chinese+new+year">Chinese New Year</a> &middot; <a href="?q=how+many+days">how many days</a> &middot; <a href="?q=free+things+to+do">free things to do</a> &middot; <a href="?q=casino">casino</a> &middot; <a href="?q=portuguese">portuguese</a></p>
   </section>
 </article>
 <script>
 (function(){
-  var D=[], input=document.getElementById('q-search'), out=document.getElementById('q-results'), cnt=document.getElementById('q-count');
-  fetch('search-index.json').then(function(r){return r.json();}).then(function(j){D=j.items; var q=new URLSearchParams(location.search).get('q'); if(q){input.value=q;} if(input.value) run(input.value); else cnt.textContent=D.length+' entries ready'; });
-  var CM=[[/getting-there/,'c1','Getting Here'],[/entry-money/,'c2','Visas & Money'],[/food/,'c3','Food & Drink'],[/festivals/,'c4','Festivals'],[/grand-prix/,'c5','Grand Prix'],[/heritage/,'c6','Heritage & History'],[/casinos/,'c7','Casinos & Shows'],[/culture/,'c8','Culture & Life'],[/living/,'c9','Living & Working'],[/policy/,'c10','Policy & Future'],[/^itineraries/,'c11','Itineraries'],[/^macao-history/,'c6','Macao Timeline'],[/^essays/,'c12','Essays'],[/^sean/,'c13','About Sean']];
+  var D=[], input=document.getElementById('q-search'), out=document.getElementById('q-results'), cnt=document.getElementById('q-count'), ans=document.getElementById('q-answer');
+  var STOP={'a':1,'an':1,'the':1,'is':1,'are':1,'do':1,'does':1,'i':1,'to':1,'in':1,'of':1,'for':1,'on':1,'at':1,'it':1,'my':1,'me':1,'and':1,'or':1,'what':1,'whats':1,'how':1,'can':1,'should':1,'will':1,'there':1,'be':1,'with':1,'from':1,'by':1,'we':1,'you':1,'going':1,'need':1,'about':1,'macau':1,'macao':1,'here':1,'near':1,'use':1,'using':1,'need':1,'needed':1,'want':1,'see':1,'find':1,'where':1,'when':1,'why':1,'who':1,'which':1,'any':1,'some':1,'there':1,'via':1,'through':1,'also':1,'just':1,'really':1,'like':1,'much':1,'many':1,'tips':1,'help':1,'ok':1,'okay':1,'please':1,'hows':1,'whos':1,'know':1,'visit':1,'visiting':1,'around':1,'macaus':1};
+  function norm(x){return x.toLowerCase().replace(/[\u2019']/g,'').replace(/macao/g,'macau').replace(/[^a-z0-9\s-]/g,' ');}
+  fetch('search-index.json').then(function(r){return r.json();}).then(function(j){D=j.items; D.forEach(function(it){it._N=norm(it.t).replace(/\s+/g,' ').trim(); it._T=toks(norm(it.t)); it._T0=toks(norm(it.t).split(/\s+/).slice(0,2).join(' ')); it._K=toks((it.w||[]).join(' ')); it._H=toks(norm(it.t+' '+it.k+' '+(it.d||'')+' '+it.u));}); var q=new URLSearchParams(location.search).get('q'); if(q){input.value=q;} if(input.value) run(input.value); else cnt.textContent=D.length+' entries ready'; });
+  var CM=[[/topic-getting-there/,'c1','Getting Here'],[/topic-entry-money/,'c2','Visas & Money'],[/food/,'c3','Food & Drink'],[/festivals|grand-prix/,'c4','Festivals & Events'],[/heritage|macao-history/,'c6','Heritage & History'],[/casino/,'c7','Casinos & Shows'],[/living|policy|culture/,'c9','Living & Working'],[/^itineraries/,'c11','Itineraries'],[/^essays/,'c12','Essays'],[/^sean/,'c13','About Sean']];
   function cat(u){for(var i=0;i<CM.length;i++){if(CM[i][0].test(u))return [CM[i][1],CM[i][2]];}return ['c14','Macao'];}
-  function score(it, terms){
-    var hay=(it.t+' '+it.k+' '+it.d+' '+it.w.join(' ')).toLowerCase(), sc=0;
-    for(var i=0;i<terms.length;i++){
-      var t=terms[i]; if(hay.indexOf(t)===-1) return -1;
-      if(it.t.toLowerCase().indexOf(t)>-1) sc+=6;
-      else if(it.w.indexOf(t)>-1) sc+=3;
-      else sc+=1;
-      if(it.t.toLowerCase().indexOf(t)===0) sc+=4;
+  function toks(x){var o={}; x.toLowerCase().split(/\s+/).forEach(function(w){if(w)o[w]=1;}); return o;}
+  function terms(v){var all=norm(v).split(/[\s-]+/).filter(function(x){return x.length>1;}); var t=all.filter(function(x){return !STOP[x];}); if(!t.length){var d={}; STOP.macau=0; STOP.macao=0; all.forEach(function(x){d[x]=1;}); return Object.keys(d);} return t;}
+  function score(it, ts, mode){
+    var sc=0, miss=0, strong=0;
+    for(var i=0;i<ts.length;i++){var t=ts[i], hit=false;
+      if(it._T[t]){sc+=8+(i===0&&it._T0[t]?5:0);strong++;}
+      else if(it._K[t]){sc+=5;strong++;}
+      else if(it._H[t]){sc+=2;}
+      if(!hit&&mode===2){var st=t.length>4?t.slice(0,t.length-1):t, f=false;
+        for(var w in it._H){if(w.length>=3&&(w.indexOf(st)===0||st.indexOf(w)===0&&w.length>3)){f=true;break;}}
+        if(f){sc+=1.2;hit=true;}}
+      if(!hit){if(mode===0) return -1; miss++;}
     }
+    if(mode===1&&(miss>1||!strong)) return -1;
+    if(mode===2&&!strong) return -1;
+    if(mode===1) sc-=5*miss;
+    if(it._N.indexOf(TS)>-1) sc+=25;
     return sc+it.p;
   }
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
+  var TS='';
   function run(v){
-    var terms=v.toLowerCase().split(/\s+/).filter(function(x){return x.length>1;}); out.innerHTML='';
-    if(!terms.length){cnt.textContent='';return;}
-    var hits=D.map(function(it){return [score(it,terms),it];}).filter(function(x){return x[0]>=0;}).sort(function(a,b){return b[0]-a[0];});
-    cnt.textContent=hits.length+' result'+(hits.length===1?'':'s');
-    hits.slice(0,40).forEach(function(h){var it=h[1]; var li=document.createElement('li'); li.className='rcard';
-      var a=document.createElement('a'); a.href=it.u; var c=cat(it.u);
-      var im=document.createElement('div'); im.className='rc-img '+c[0]; im.innerHTML='<span>'+c[1]+'</span>';
-      var b=document.createElement('div'); b.className='rc-body';
-      var cl=document.createElement('p'); cl.className='rc-cat'; cl.textContent=it.y==='Question'?'Planned answer':(it.y==='Answer'?'Answered':it.y));
-      var t=document.createElement('p'); t.className='rc-title'; t.textContent=it.t;
-      var cl=document.createElement('p'); cl.className='rc-cat'; cl.textContent=it.a?'Quick answer':(it.y==='Question'?'Planned answer':(it.y==='Answer'?'Answered':it.y));
-      
+    var ts=terms(v); TS=norm(v).replace(/\s+/g,' ').trim(); out.innerHTML=''; ans.innerHTML=''; ans.hidden=true;
+    if(!ts.length){cnt.textContent='';return;}
+    var hits=D.map(function(it){return [score(it,ts,0),it];}).filter(function(x){return x[0]>=0;});
+    var exact=hits.length>0;
+    if(!exact&&ts.length>1){hits=D.map(function(it){return [score(it,ts,1),it];}).filter(function(x){return x[0]>=3;});}
+    if(!hits.length){hits=D.map(function(it){return [score(it,ts,2),it];}).filter(function(x){return x[0]>=1;}).sort(function(a,b){return b[0]-a[0];}).slice(0,30);}
+    hits.sort(function(a,b){return b[0]-a[0];});
+    var best=hits[0], top=null;
+    if(best&&best[0]>=5){top=best[1]; if(!top.o){for(var i=1;i<hits.length&&i<8;i++){if(hits[i][1].o&&hits[i][0]>=best[0]-5){top=hits[i][1];break;}}}}
+    if(top&&top.o){
+      var c=cat(top.u);
+      ans.hidden=false;
+      ans.appendChild(el('p','qa-eyebrow',c[1]+(top.tp?' \u00b7 '+top.tp:'')));
+      var q=el('h2','qa-ans-q'); var a=el('a',null,top.t); a.href=top.u; q.appendChild(a); ans.appendChild(q);
+      ans.appendChild(el('p','qa-ans-a',top.o));
+      var r=el('p','qa-ans-more'); var ra=el('a',null,'Read the full answer, sources and my take \u2192'); ra.href=top.u; r.appendChild(ra); ans.appendChild(r);
+    }
+    var total=hits.length-(top&&top.o?1:0);
+    cnt.innerHTML=exact?(top&&top.o?'<strong>1 instant answer</strong>'+(total?' + <strong>'+total+'</strong> related entries':''):'<strong>'+total+'</strong> entries'):(top&&top.o?'<strong>Best match</strong> (no exact answer yet):':'<strong>No exact answer yet.</strong> Closest entries:');
+    hits.forEach(function(h){var it=h[1]; if(top&&top.o&&it===top) return; var li=el('li','rcard');
+      var a=el('a'); a.href=it.u; var c=cat(it.u);
+      var im=el('div','rc-img '+c[0]); im.appendChild(el('span',null,c[1]));
+      var b=el('div','rc-body');
+      b.appendChild(el('p','rc-cat',it.y==='Question'?'Planned answer':it.y));
+      b.appendChild(el('p','rc-title',it.t));
+      if(it.d){b.appendChild(el('p','qa-snippet',it.d.slice(0,170)));}
       a.appendChild(im); a.appendChild(b); li.appendChild(a); out.appendChild(li);});
-    if(!hits.length){var li=document.createElement('li'); li.innerHTML='No match yet. It may be planned: <a href="macau-qa.html#all">see all 100 questions</a>.'; out.appendChild(li);}
+    if(!hits.length){var li=el('li',null,'Nothing yet. See '); var a=el('a',null,'all 1,000+ questions'); a.href='macau-qa.html#all'; li.appendChild(a); out.appendChild(li);}
     history.replaceState(null,'','?q='+encodeURIComponent(v));
   }
-  var t; input.addEventListener('input',function(){clearTimeout(t); t=setTimeout(function(){run(input.value);},120);});
+  var t; input.addEventListener('input',function(){clearTimeout(t); t=setTimeout(function(){run(input.value);},90);});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'){var first=ans.hidden?out.querySelector('a'):ans.querySelector('a'); if(first){e.preventDefault(); location.href=first.getAttribute('href');}}});
 })();
 </script>
 </main>
@@ -107,7 +135,7 @@
 <li><a class="mmenu-cat" href="macau-qa/topic-heritage.html">History &amp; Culture<small>The Portuguese past, UNESCO heritage, language, the timeline</small></a><p class="mmenu-sub"><a href="macau-qa/topic-heritage.html">Heritage &amp; history</a> &middot; <a href="macao-history/timeline.html">Macao timeline</a> &middot; <a href="macau-qa/topic-culture-life.html">Culture &amp; language</a></p></li>
 <li><a class="mmenu-cat" href="macau-qa/topic-living-working.html">Living &amp; Working<small>Work permits, jobs, rent and cost of living</small></a><p class="mmenu-sub"><a href="macau-qa/topic-living-working.html">Living &amp; working questions</a></p></li>
 <li><a class="mmenu-cat" href="macau-qa/topic-policy-future.html">Policy &amp; Future<small>One Country Two Systems, the gaming law, Hengqin, the GBA</small></a><p class="mmenu-sub"><a href="macau-qa/topic-policy-future.html">Policy &amp; future questions</a></p></li>
-<li><a class="mmenu-cat" href="macau-qa.html">Macau Q&amp;A<small>All 100 questions, answered in one place</small></a><p class="mmenu-sub"><a href="macau-qa.html">All questions</a></p></li>
+<li><a class="mmenu-cat" href="macau-qa.html">Macau Q&amp;A<small>All 1,000+ questions, answered in one place</small></a><p class="mmenu-sub"><a href="macau-qa.html">All questions</a></p></li>
 <li><a class="mmenu-cat" href="essays/index.html">The Deeper Macao<small>Essays on Macao by Sean: the longer stories behind the answers</small></a><p class="mmenu-sub"><a href="essays/index.html">Essays on Macao by Sean</a></p></li>
 <li><a class="mmenu-cat" href="https://macaotube.org/">Watch MacaoTube<small>The best videos about Macao, sorted by topic</small></a><p class="mmenu-sub"><a href="https://macaotube.org/">macaotube.org</a></p></li>
     </ul>
