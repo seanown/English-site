@@ -181,7 +181,7 @@ em{font-style:italic;}
 .nav{background:color-mix(in oklab,var(--color-paper-2) 92%,transparent);color:var(--color-ink);position:sticky;top:0;z-index:100;border-bottom:3px solid var(--color-accent);box-shadow:0 1px 0 var(--color-accent-2),0 6px 18px color-mix(in oklab,var(--color-paper) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
 .nav::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:var(--color-crystal);border:2px solid var(--color-accent);box-shadow:var(--glow-crystal);animation:rune-pulse 4.2s ease-in-out infinite;}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;}
-.logo{font-family:var(--font-display);font-weight:700;font-size:1.625rem;color:var(--color-ink);letter-spacing:0.06em;text-shadow:0 1px 0 var(--color-accent-ink);}
+.logo{display:inline-flex;align-items:center;gap:.45em;font-family:var(--font-display);font-weight:700;font-size:1.625rem;color:var(--color-ink);letter-spacing:0.06em;text-shadow:0 1px 0 var(--color-accent-ink);}
 .logo span{color:var(--color-amber);text-shadow:var(--glow-amber);}
 .nav-links{display:flex;align-items:center;gap:var(--space-lg);}
 .nav-links a{color:var(--color-ink-2);font-family:var(--font-body);font-weight:500;font-size:1.0625rem;text-transform:none;letter-spacing:0;transition:color var(--dur-micro) var(--ease-out),text-shadow var(--dur-micro) var(--ease-out);}
@@ -384,3 +384,7 @@ em{font-style:italic;}
   .airship .motes{display:none;}
   .btn, .card, .news-card, .link-gold{transition:none;}
 }
+
+/* Meet Macao logo mark (traced Guia lighthouse) */
+.logo-mark{width:2.05em;height:2.05em;flex:none;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.bf-logo{display:block;margin:0 auto 0.8rem;width:64px;height:64px;opacity:.95}
