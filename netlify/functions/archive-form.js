@@ -53,18 +53,19 @@ exports.handler = async function (event) {
   }
 
   const email = (data.email || '').toString().trim();
-  const name = (data.name || email || 'Anonymous').toString().trim();
+  const name = (data.name || email || (formName === 'ask-sean' && data.question ? data.question.slice(0, 120) : 'Anonymous')).toString().trim();
 
   const properties = {
     Name: title(name),
     'Form Type': { select: { name: formName } },
     Organization: rich(data.organization),
     Subject: rich(data.subject),
-    Message: rich(data.message),
+    Message: rich(formName === 'ask-sean' ? ('QUESTION: ' + (data.question || data.message || '') + (data.page ? '\nPAGE: ' + data.page : '')) : data.message),
     'Event Details': rich(data.event_details),
     'Source Page': rich(
       formName === 'speaking' ? 'speaking.html'
       : formName === 'contact' ? 'contact.html'
+      : formName === 'ask-sean' ? 'search.html (Ask Sean to answer)'
       : 'index.html#subscribe'
     )
   };

@@ -436,6 +436,13 @@
 .qa-ans-q a{color:inherit;text-decoration:none}
 .qa-ans-a{font-size:1.08rem;line-height:1.6;margin:.2rem 0 .5rem}
 .qa-ans-more a{font-weight:600}
+.qa-ask{background:#14263d;color:#f6efe3;border-radius:14px;padding:1.2rem 1.4rem;margin:1.2rem 0 1.6rem}
+.qa-ask-eyebrow{font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#d8b36a;margin:0 0 .3rem}
+.qa-ask-lead{font-family:'EB Garamond',serif;font-size:1.2rem;margin:.1rem 0 .8rem}
+.qa-ask label{display:block;font-size:.85rem;margin:.6rem 0 .25rem;opacity:.85}
+.qa-ask input[type=text],.qa-ask input[type=email]{width:100%;max-width:520px;padding:.6rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+.qa-ask-btn{display:inline-block;margin-top:.8rem;padding:.6rem 1.2rem;border-radius:999px;background:#d8b36a;color:#14263d;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:inherit}
+.qa-ask-thanks{color:#d8b36a;font-weight:600}
 /*qa-css-end*/
 .qa-navsearch{display:flex;align-items:center}
 .qa-navsearch input{width:170px;padding:.45rem .9rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:inherit;font-family:inherit;font-size:.85rem}

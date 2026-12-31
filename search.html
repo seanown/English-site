@@ -42,6 +42,22 @@
   </form>
   <section id="q-answer" class="qa-instant" aria-live="polite" hidden></section>
   <p class="qa-pill" id="q-count"></p>
+  <section id="ask-box" class="qa-ask" hidden>
+    <p class="qa-ask-eyebrow">Not on the site yet</p>
+    <p class="qa-ask-lead">This one isn&rsquo;t on the site yet. Leave it with Sean and it goes on the list.</p>
+    <form name="ask-sean" method="POST" action="/search.html?asked=1#ask-box" data-netlify="true" netlify-honeypot="bot-field" id="ask-form" hidden>
+      <input type="hidden" name="form-name" value="ask-sean">
+      <p hidden aria-hidden="true"><label>Leave this empty <input name="bot-field"></label></p>
+      <label for="ask-q" class="sr-only">Your question</label>
+      <input id="ask-q" name="question" type="text" required maxlength="200" placeholder="Your question">
+      <label for="ask-email">Email (optional, so Sean can tell you when it&rsquo;s answered)</label>
+      <input id="ask-email" name="email" type="email" autocomplete="email">
+      <input type="hidden" name="page" value="search">
+      <button type="submit" class="qa-ask-btn">Send to Sean</button>
+    </form>
+    <p id="ask-thanks" class="qa-ask-thanks" hidden>Thanks. It&rsquo;s on Sean&rsquo;s list now, and it will get an answer.</p>
+    <p><a href="#" id="ask-btn" class="qa-ask-btn">Ask Sean to answer this</a></p>
+  </section>
   <ul id="q-results" class="qa-results" aria-live="polite"></ul>
   <section class="qa-note"><h2>Try one of these</h2>
     <p><a href="?q=visa">do I need a visa</a> &middot; <a href="?q=hong+kong+to+macau">Hong Kong to Macau</a> &middot; <a href="?q=egg+tart">egg tart</a> &middot; <a href="?q=rainy+day+kids">rainy day with kids</a> &middot; <a href="?q=grand+prix">Grand Prix</a> &middot; <a href="?q=chinese+new+year">Chinese New Year</a> &middot; <a href="?q=how+many+days">how many days</a> &middot; <a href="?q=free+things+to+do">free things to do</a> &middot; <a href="?q=casino">casino</a> &middot; <a href="?q=portuguese">portuguese</a></p>
@@ -52,7 +68,7 @@
   var D=[], input=document.getElementById('q-search'), out=document.getElementById('q-results'), cnt=document.getElementById('q-count'), ans=document.getElementById('q-answer');
   var STOP={'a':1,'an':1,'the':1,'is':1,'are':1,'do':1,'does':1,'i':1,'to':1,'in':1,'of':1,'for':1,'on':1,'at':1,'it':1,'my':1,'me':1,'and':1,'or':1,'what':1,'whats':1,'how':1,'can':1,'should':1,'will':1,'there':1,'be':1,'with':1,'from':1,'by':1,'we':1,'you':1,'going':1,'need':1,'about':1,'macau':1,'macao':1,'here':1,'near':1,'use':1,'using':1,'need':1,'needed':1,'want':1,'see':1,'find':1,'where':1,'when':1,'why':1,'who':1,'which':1,'any':1,'some':1,'there':1,'via':1,'through':1,'also':1,'just':1,'really':1,'like':1,'much':1,'many':1,'tips':1,'help':1,'ok':1,'okay':1,'please':1,'hows':1,'whos':1,'know':1,'visit':1,'visiting':1,'around':1,'macaus':1};
   function norm(x){return x.toLowerCase().replace(/[\u2019']/g,'').replace(/macao/g,'macau').replace(/[^a-z0-9\s-]/g,' ');}
-  fetch('search-index.json').then(function(r){return r.json();}).then(function(j){D=j.items; D.forEach(function(it){it._N=norm(it.t).replace(/\s+/g,' ').trim(); it._T=toks(norm(it.t)); it._T0=toks(norm(it.t).split(/\s+/).slice(0,2).join(' ')); it._K=toks((it.w||[]).join(' ')); it._H=toks(norm(it.t+' '+it.k+' '+(it.d||'')+' '+it.u));}); var q=new URLSearchParams(location.search).get('q'); if(q){input.value=q;} if(input.value) run(input.value); else cnt.textContent=D.length+' entries ready'; });
+  fetch('search-index.json').then(function(r){return r.json();}).then(function(j){D=j.items; D.forEach(function(it){it._N=norm(it.t).replace(/\s+/g,' ').trim(); it._T=toks(norm(it.t)); it._T0=toks(norm(it.t).split(/\s+/).slice(0,2).join(' ')); it._K=toks((it.w||[]).join(' ')); it._H=toks(norm(it.t+' '+it.k+' '+(it.d||'')+' '+it.u));}); var P=new URLSearchParams(location.search); var q=P.get('q'); if(q){input.value=q;} if(P.get('asked')==='1'){var th=document.getElementById('ask-thanks'); if(th){th.hidden=false; var ab=document.getElementById('ask-box'); if(ab) ab.hidden=false; var mt=document.getElementById('ask-btn'); if(mt) mt.hidden=true;}} if(input.value) run(input.value); else cnt.textContent=D.length+' entries ready'; });
   var CM=[[/topic-getting-there/,'c1','Getting Here'],[/topic-entry-money/,'c2','Visas & Money'],[/food/,'c3','Food & Drink'],[/festivals|grand-prix/,'c4','Festivals & Events'],[/heritage|macao-history/,'c6','Heritage & History'],[/casino/,'c7','Casinos & Shows'],[/living|policy|culture/,'c9','Living & Working'],[/^itineraries/,'c11','Itineraries'],[/^essays/,'c12','Essays'],[/^sean/,'c13','About Sean']];
   function cat(u){for(var i=0;i<CM.length;i++){if(CM[i][0].test(u))return [CM[i][1],CM[i][2]];}return ['c14','Macao'];}
   function toks(x){var o={}; x.toLowerCase().split(/\s+/).forEach(function(w){if(w)o[w]=1;}); return o;}
@@ -60,9 +76,9 @@
   function score(it, ts, mode){
     var sc=0, miss=0, strong=0;
     for(var i=0;i<ts.length;i++){var t=ts[i], hit=false;
-      if(it._T[t]){sc+=8+(i===0&&it._T0[t]?5:0);strong++;}
-      else if(it._K[t]){sc+=5;strong++;}
-      else if(it._H[t]){sc+=2;}
+      if(it._T[t]){sc+=8+(i===0&&it._T0[t]?5:0);strong++;hit=true;}
+      else if(it._K[t]){sc+=5;strong++;hit=true;}
+      else if(it._H[t]){sc+=2;hit=true;}
       if(!hit&&mode===2){var st=t.length>4?t.slice(0,t.length-1):t, f=false;
         for(var w in it._H){if(w.length>=3&&(w.indexOf(st)===0||st.indexOf(w)===0&&w.length>3)){f=true;break;}}
         if(f){sc+=1.2;hit=true;}}
@@ -75,27 +91,27 @@
     return sc+it.p;
   }
   function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e;}
-  var TS='';
+  var TS='', LOGGED={};
   function run(v){
     var ts=terms(v); TS=norm(v).replace(/\s+/g,' ').trim(); out.innerHTML=''; ans.innerHTML=''; ans.hidden=true;
     if(!ts.length){cnt.textContent='';return;}
     var hits=D.map(function(it){return [score(it,ts,0),it];}).filter(function(x){return x[0]>=0;});
-    var exact=hits.length>0;
-    if(!exact&&ts.length>1){hits=D.map(function(it){return [score(it,ts,1),it];}).filter(function(x){return x[0]>=3;});}
+    var exact=hits.length>0, near=false;
+    if(!exact&&ts.length>1){hits=D.map(function(it){return [score(it,ts,1),it];}).filter(function(x){return x[0]>=3;}); near=hits.length>0;}
     if(!hits.length){hits=D.map(function(it){return [score(it,ts,2),it];}).filter(function(x){return x[0]>=1;}).sort(function(a,b){return b[0]-a[0];}).slice(0,30);}
     hits.sort(function(a,b){return b[0]-a[0];});
     var best=hits[0], top=null;
-    if(best&&best[0]>=5){top=best[1]; if(!top.o){for(var i=1;i<hits.length&&i<8;i++){if(hits[i][1].o&&hits[i][0]>=best[0]-5){top=hits[i][1];break;}}}}
+    if(best&&best[0]>=(exact?5:(near?13:99))){top=best[1]; if(!top.o){for(var i=1;i<hits.length&&i<8;i++){if(hits[i][1].o&&hits[i][0]>=best[0]-5){top=hits[i][1];break;}}}}
     if(top&&top.o){
       var c=cat(top.u);
       ans.hidden=false;
       ans.appendChild(el('p','qa-eyebrow',c[1]+(top.tp?' \u00b7 '+top.tp:'')));
       var q=el('h2','qa-ans-q'); var a=el('a',null,top.t); a.href=top.u; q.appendChild(a); ans.appendChild(q);
       ans.appendChild(el('p','qa-ans-a',top.o));
-      var r=el('p','qa-ans-more'); var ra=el('a',null,'Read the full answer, sources and my take \u2192'); ra.href=top.u; r.appendChild(ra); ans.appendChild(r);
+      var r=el('p','qa-ans-more'); var ra=el('a',null,(exact?'Read the full answer, sources and my take \u2192':'Closest answer so far: read it, sources and my take \u2192')); ra.href=top.u; r.appendChild(ra); ans.appendChild(r);
     }
     var total=hits.length-(top&&top.o?1:0);
-    cnt.innerHTML=exact?(top&&top.o?'<strong>1 instant answer</strong>'+(total?' + <strong>'+total+'</strong> related entries':''):'<strong>'+total+'</strong> entries'):(top&&top.o?'<strong>Best match</strong> (no exact answer yet):':'<strong>No exact answer yet.</strong> Closest entries:');
+    cnt.innerHTML=exact?(top&&top.o?'<strong>1 instant answer</strong>'+(total?' + <strong>'+total+'</strong> related entries':''):'<strong>'+total+'</strong> entries'):(top&&top.o?'<strong>Closest answer</strong> (exact question not on the site yet):':'<strong>Not on the site yet.</strong> Closest entries:');
     hits.forEach(function(h){var it=h[1]; if(top&&top.o&&it===top) return; var li=el('li','rcard');
       var a=el('a'); a.href=it.u; var c=cat(it.u);
       var im=el('div','rc-img '+c[0]); im.appendChild(el('span',null,c[1]));
@@ -104,9 +120,16 @@
       b.appendChild(el('p','rc-title',it.t));
       if(it.d){b.appendChild(el('p','qa-snippet',it.d.slice(0,170)));}
       a.appendChild(im); a.appendChild(b); li.appendChild(a); out.appendChild(li);});
+    if(askBox){ if(exact){askClose();} else {askOpen(v); if(askBtn&&!askForm.hidden){} if(v&&v.trim().split(/\s+/).length>1&&!LOGGED[v.trim().toLowerCase()]){LOGGED[v.trim().toLowerCase()]=1; logAsk(v.trim());}} }
     if(!hits.length){var li=el('li',null,'Nothing yet. See '); var a=el('a',null,'all 1,000+ questions'); a.href='macau-qa.html#all'; li.appendChild(a); out.appendChild(li);}
     history.replaceState(null,'','?q='+encodeURIComponent(v));
   }
+  var askBox=document.getElementById('ask-box'), askForm=document.getElementById('ask-form'), askQ=document.getElementById('ask-q');
+  function askOpen(v){ if(!askBox) return; askBox.hidden=false; askQ.value=v; var em=askForm.querySelector('input[type=email]'); if(em) em.required=false; }
+  function askClose(){ if(askBox) askBox.hidden=true; }
+  var askBtn=document.getElementById('ask-btn'); if(askBtn){askBtn.addEventListener('click',function(e){e.preventDefault(); askForm.hidden=false; askBtn.hidden=true; var em=askForm.querySelector('input[type=email]'); if(em) em.focus();});}
+  var more=document.getElementById('ask-more'); if(more){more.addEventListener('click',function(e){e.preventDefault(); askForm.hidden=false; askBtn.hidden=true;});}
+  function logAsk(v){ try{ if(window.gtag) gtag('event','unanswered_search',{search_term:v}); }catch(e){} }
   var t; input.addEventListener('input',function(){clearTimeout(t); t=setTimeout(function(){run(input.value);},90);});
   input.addEventListener('keydown',function(e){if(e.key==='Enter'){var first=ans.hidden?out.querySelector('a'):ans.querySelector('a'); if(first){e.preventDefault(); location.href=first.getAttribute('href');}}});
 })();
