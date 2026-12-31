@@ -1,10 +1,10 @@
 # Meet Macao
 
-> English-language Q&A about Macao (Macau), written by Sean Own, who lives in Macao. 1,082 questions, each with a direct short answer first, sources linked and a "Last updated" date. Written to be quoted: visitors and answer engines can take the short answer as is.
+> English-language Q&A about Macao (Macau), written by Sean Own, who lives in Macao. 1,074 questions, each with a direct short answer first, sources linked and a "Last updated" date. Written to be quoted: visitors and answer engines can take the short answer as is.
 
 ## Start here
 
-- [All 1,082 questions](https://www.meetmacao.com/macau-qa.html): every Q&A, grouped by topic
+- [All 1,074 questions](https://www.meetmacao.com/macau-qa.html): every Q&A, grouped by topic
 - [Things to do in Macao](https://www.meetmacao.com/things-to-do)
 - [Top sights](https://www.meetmacao.com/top-sights)
 - [Food and drink](https://www.meetmacao.com/food-and-drink)
