@@ -189,3 +189,30 @@
 .rg-card .rg-map{margin-top:auto}
 @media (max-width:480px){.rg-grid{grid-template-columns:1fr;gap:1.1rem}}
 .rg-img{flex-shrink:0}
+
+/* ===== Map page (macao-map.html) ===== */
+.mm-map{margin:1.6rem 0 2rem}
+.mm-wrap{position:relative;border:1px solid rgba(212,175,110,.55);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.mm-wrap img{display:block;width:100%;height:auto}
+.mm-map figcaption{font-size:.8rem;opacity:.7;margin-top:.5rem}
+.mm-map figcaption a{color:inherit}
+.mm-map-mob{display:none}
+.mpin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;z-index:2}
+.mpin::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(212,175,110,.0);border:1px solid transparent;transition:all .2s}
+.mpin:hover::before,.mpin:focus-visible::before{inset:3px;background:rgba(212,175,110,.35);border-color:#f3e6c8}
+.mpin span{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font-family:'EB Garamond',serif;font-size:.82rem;color:#0e1430;background:#f3e6c8;padding:.15rem .5rem;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s}
+.mpin:hover span,.mpin:focus-visible span{opacity:1}
+.mm-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.mm-zone{background:rgba(255,255,255,.03);border:1px solid rgba(212,175,110,.3);border-radius:8px;padding:1rem 1.1rem}
+.mm-zone h3{font-family:Cinzel,serif;color:#f3e6c8;margin:.1rem 0 .4rem;font-size:1.05rem;letter-spacing:.04em}
+.mm-zone p{font-size:.93rem;margin:0 0 .5rem}
+.mm-zone ul{margin:0;padding-left:1.1rem;font-size:.9rem}
+@media (max-width:720px){.mm-map-pc{display:none}.mm-map-mob{display:block}.mpin{width:30px;height:30px;margin:-15px 0 0 -15px}.mpin::before{inset:10px}}
+
+/* Home: map block */
+.home-map{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center;margin-top:1rem}
+.home-map a.hm-img{display:block;border:1px solid rgba(212,175,110,.5);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.home-map img{display:block;width:100%;height:auto}
+.home-map .hm-zones{list-style:none;padding:0;margin:.8rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.4rem .8rem;font-size:.92rem}
+.home-map .hm-zones a{color:#f3e6c8;font-family:Cinzel,serif;letter-spacing:.04em}.home-map .hm-zones span{display:block;font-size:.85rem;opacity:.75;margin-top:.1em}
+@media (max-width:720px){.home-map{grid-template-columns:1fr}}
