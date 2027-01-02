@@ -18,7 +18,7 @@ for p in R.rglob('*'):
     if p.suffix not in ('.html', '.js', '.txt') or not p.is_file():
         continue
     rel = p.relative_to(R).as_posix()
-    if rel.startswith(('node_modules/', 'netlify/', 'hero-preview')):
+    if any(x in '/' + rel for x in ('/.netlify/', '/node_modules/')) or rel.startswith('hero-preview'):
         continue
     t = p.read_text(encoding='utf-8')
     t2 = pat.sub(f'{n:,} questions', t)

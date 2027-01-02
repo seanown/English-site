@@ -33,7 +33,7 @@ def git_date(p):
 urls = []
 for p in sorted(R.rglob('*.html')):
     rel = p.relative_to(R).as_posix()
-    if rel in SKIP or rel.startswith(('node_modules/', 'netlify/')):
+    if rel in SKIP or any(x in '/' + rel for x in ('/.netlify/', '/node_modules/')):
         continue
     head = p.read_text(encoding='utf-8', errors='ignore')[:4000]
     if re.search(r'<meta[^>]+name="robots"[^>]*noindex', head, re.I):
