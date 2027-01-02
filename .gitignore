@@ -20,5 +20,9 @@ scripts/*
 !scripts/add_insights_nav.py
 !scripts/update_counts.py
 !scripts/build_sitemap.py
+!scripts/build_months.py
+!scripts/build_whats_new.py
+!data/months_2027.json
+!data/whats_new.json
 !scripts/remove_insights_nav_footer.py
 !scripts/sample-event.json

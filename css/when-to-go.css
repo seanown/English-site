@@ -1,0 +1,33 @@
+/* When to go: month pages, 2027 */
+.wtg-snap{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 2rem}
+.wtg-stat{flex:1 1 7rem;background:rgba(212,175,106,.07);border:1px solid rgba(212,175,106,.28);border-radius:.8rem;padding:.8rem .9rem}
+.wtg-num{display:block;font-family:'Cinzel',serif;font-size:1.5rem;color:#e9d3a0}
+.wtg-num.wtg-sm{font-size:1rem;line-height:2.2}
+.wtg-stat small{opacity:.7;font-size:.8rem}
+.wtg-h{margin:2.2rem 0 .6rem}
+.wtg-list{padding-left:1.2rem;line-height:1.9}
+.wtg-list b{color:#e9d3a0;font-weight:600;margin-right:.4rem}
+.wtg-take{background:rgba(212,175,106,.06);border-left:3px solid #d4af6a;padding:.4rem 1.2rem;border-radius:.4rem}
+.wtg-take ul{padding-left:1.1rem;line-height:1.9}
+.wtg-src{opacity:.65;font-size:.85rem;margin-top:2rem}
+.wtg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.7rem;margin:1rem 0}
+.wtg-card{display:block;position:relative;padding:1rem 1.1rem;border:1px solid rgba(212,175,106,.3);border-radius:.8rem;text-decoration:none;background:rgba(255,255,255,.02)}
+.wtg-card:hover{border-color:#d4af6a}
+.wtg-m{display:block;font-family:'Cinzel',serif;color:#e9d3a0;font-size:1.1rem}
+.wtg-t{display:block;opacity:.75;font-size:.85rem;margin-top:.3rem}
+.wtg-badge{position:absolute;top:.7rem;right:.7rem;font-size:.7rem;color:#0f1b2d;background:#d4af6a;border-radius:1rem;padding:.15rem .5rem}
+.wtg-badge:empty{display:none}
+.wtg-card.is-this .wtg-badge{background:#d4af6a}
+.wtg-card.is-next .wtg-badge{background:transparent;color:#e9d3a0;border:1px solid #d4af6a}
+/* homepage block */
+.wtg-home .wtg-two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+@media(max-width:700px){.wtg-home .wtg-two{grid-template-columns:1fr}}
+.wtg-home .wtg-card{padding:1.3rem}
+.wtg-home .wtg-kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#d4af6a}
+.wtg-home .wtg-link{margin-top:.8rem;display:block}
+/* what's new */
+.wn-item .wn-tag{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(212,175,106,.5);color:#e9d3a0;border-radius:1rem;padding:.1rem .5rem;margin-right:.4rem;vertical-align:middle}
+.wn-new .wn-tag{background:#d4af6a;color:#0f1b2d}
+.wn-src{font-size:.85rem;opacity:.65}
+.wtg-home .wtg-more{margin-top:1rem;font-size:.95rem}
+.wtg-home .wtg-more a{text-decoration:none;border-bottom:1px solid rgba(212,175,106,.5)}

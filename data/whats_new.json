@@ -1,0 +1,30 @@
+{
+  "title": "What's new and changed in Macao this week",
+  "lede": "A short weekly check of what has changed in Macao: what is on, what is coming, and what to plan around. Only items confirmed by official sources are listed.",
+  "as_of": "2027-01-02",
+  "as_of_human": "2 January 2027",
+  "items": [
+    {"when": "Until 10 Jan", "status": "new", "title": "Light Up Macao is still on for one more weekend",
+     "text": "The Christmas and New Year light installations across Macao, Taipa and Coloane finish on 10 January. Evenings are the time to see them; the old town and the resorts are the easiest to walk.",
+     "source": "Macao Government Tourism Office event calendar", "source_url": "https://www.macaotourism.gov.mo/en/events/calendar"},
+    {"when": "1 Jan", "status": "new", "title": "New Year's Day: banks and public offices closed",
+     "text": "1 January is a mandatory public holiday. Shops and restaurants in the resorts stay open; smaller local restaurants often close for the day.",
+     "source": "Government of the Macao SAR, 2027 public holidays", "source_url": "https://www.gov.mo/zh-hant/public-holidays/year-2027/"},
+    {"when": "5–10 Feb", "status": "coming", "title": "Lunar New Year 2027 starts on 6 February (Year of the Goat)",
+     "text": "The New Year's Eve afternoon (5 February) is a half day for public offices. 6, 7 and 8 February are mandatory public holidays; 9 and 10 February are make-up holidays for public administration. Expect the busiest week of the year at the Zhuhai border, the Hong Kong ferry terminals and in the old town. The parade and firework programme is usually published by MGTO in January; we will add it here when it is out.",
+     "source": "Government of the Macao SAR, 2027 public holidays", "source_url": "https://www.gov.mo/zh-hant/public-holidays/year-2027/"},
+    {"when": "20 Feb", "status": "coming", "title": "Lantern Festival closes the New Year season",
+     "text": "The 15th day of the first lunar month ends the Lunar New Year celebrations. Temples and the A-Ma temple are busy in the evening.",
+     "source": "MGTO event calendar", "source_url": "https://www.macaotourism.gov.mo/en/events/calendar"},
+    {"when": "12–21 Mar", "status": "announced", "title": "International Cities of Gastronomy Fest, Macao 2027",
+     "text": "Ten days of food events from cities in the UNESCO Creative Cities of Gastronomy network. Good timing if you like to eat your way through a city.",
+     "source": "Macao Government Tourism Office event calendar", "source_url": "https://www.macaotourism.gov.mo/en/events/calendar"}
+  ],
+  "waiting_for": [
+    "Lunar New Year parade, drone and fireworks dates (usually published by MGTO in January)",
+    "Macao Grand Prix 2027 dates (usually the third week of November)",
+    "Macao International Fireworks Display Contest 2027 dates",
+    "Dragon Boat Races 2027 dates",
+    "Summer 2027 transport changes (LRT, bridges, border facilities)"
+  ]
+}

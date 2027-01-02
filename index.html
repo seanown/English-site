@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/airship.css">
-<link rel="stylesheet" href="css/qa-v2.css">
+<link rel="stylesheet" href="css/qa-v2.css"><link rel="stylesheet" href="css/when-to-go.css">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Quick answers to the questions English speakers ask about Macao (Macau): getting there from Hong Kong, visas, money, food, festivals, the Grand Prix, heritage, casinos, language and daily life. Written by Sean Own, who lives in Macao.">
 <meta property="og:type" content="website">
@@ -88,6 +88,12 @@
       </ul>
     </div>
   </div>
+</section>
+
+<section class="container sec wtg-home" id="when-to-go">
+  <h2 class="sec-h">Macao right now</h2>
+  <p class="sec-sub">This month and next: weather, holidays, events and crowds, updated for 2027, plus what has just changed in the city.</p>
+  <div id="wtg-home"><noscript><p><a href="when-to-go/index.html">Macao month by month, 2027</a></noscript></div>
 </section>
 
 <section class="container sec">
@@ -248,5 +254,7 @@ function set(v){m.setAttribute('aria-hidden',v?'false':'true');document.body.sty
 o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script><!--/MMENU-->
+<script src="js/when-to-go-data.js"></script>
+<script src="js/when-to-go.js"></script>
 </body>
 </html>
