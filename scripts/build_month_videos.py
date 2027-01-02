@@ -26,13 +26,15 @@ KEY = {1: r'new year|countdown|light up|lights of macao|幻彩耀濠江|christma
 TOPIC = {11: 'Grand Prix'}
 MO = re.compile(r'macau|macao|澳門|taipa|氹仔|coloane|路環|cotai|路氹|senado|議事亭|ruins|st\.? paul|大三巴|a-?ma temple|媽閣|g[uú]ia|東望洋|venetian|威尼斯人|wynn|永利|galaxy|銀河|melco|新濠|mgm|美高梅|sands|金沙|londoner|倫敦人|parisian|巴黎人|studio city|新濠影滙|grand lisboa|葡京', re.I)
 now = dt.date(2027, 1, 2)
-BAD = re.compile(r'\blive\b.*(toto|slot|gambl|casino)|(toto|slot|jackpot)|scam|vs\s|\bEASL\b|game highlights|match ?day|full (game|match)|vlog.*10 hours|full (movie|album)|fan ?meet|duck (dash|race)', re.I)
+CJK = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef\u3040-\u30ff\uac00-\ud7af]')  # Meet Macao is English-only (see LANG too): no Chinese/Japanese/Korean titles
+BAD = re.compile(r'\blive\b.*(toto|slot|gambl|casino)|(toto|slot|jackpot)|scam|vs\s|\bEASL\b|game highlights|match ?day|full (game|match)|vlog.*10 hours|full (movie|album)|fan ?meet|casa de macau usa|\bsa\b|\bmundo\b|\bbakit\b|\bnamin\b|duck (dash|race)', re.I)
 out = {}
+USED = set()  # each video appears in one month only (earliest match wins)
 for n in range(1, 13):
     rx = re.compile(KEY[n], re.I)
     cands = []
     for v in vids:
-        if BAD.search(v['title']):
+        if BAD.search(v['title']) or CJK.search(v['title']) or v.get('lang') != 'English':
             continue
         t = rx.search(v['title'])
         if not t:
@@ -58,7 +60,7 @@ for n in range(1, 13):
     cands.sort(key=lambda x: (-x[0], -x[1].toordinal()))
     pick, chans = [], set()
     for s, pub, v in cands:
-        if v['channel'] in chans:
+        if v['channel'] in chans or v['id'] in USED:
             continue
         pick.append({'id': v['id'], 'title': v['title'].strip(), 'channel': v['channel'],
                      'published': v['published'][:10], 'official': bool(v.get('official')), 'views': int(v['views'] or 0)})
@@ -68,13 +70,14 @@ for n in range(1, 13):
     if len(pick) < 3:
         pool = [v for v in vids if v.get('lang') == 'English' and not v['short'] and v['topic'] in
                 ('Festivals & events', 'Travel & sights', 'Casinos & shows', 'Arts & music')
-                and not BAD.search(v['title']) and (v.get('official') or MO.search(v['title'])) and v['channel'] not in chans
-                and v['id'] not in {x['id'] for x in pick}]
+                and not BAD.search(v['title']) and not CJK.search(v['title']) and v.get('lang') == 'English' and (v.get('official') or MO.search(v['title'])) and v['channel'] not in chans
+                and v['id'] not in USED and v['id'] not in {x['id'] for x in pick}]
         pool.sort(key=lambda v: (bool(re.search(r'[\u4e00-\u9fff]', v['title'])), -int(v.get('official', 'False') == 'True'), -dt.date.fromisoformat(v['published'][:10]).toordinal()))
         for v in pool[:3 - len(pick)]:
             pick.append({'id': v['id'], 'title': v['title'].strip(), 'channel': v['channel'], 'published': v['published'][:10],
                          'official': bool(v.get('official')), 'views': int(v['views'] or 0), 'also': True})
             chans.add(v['channel'])
+    USED.update(x['id'] for x in pick)
     out[str(n)] = pick
 (R / 'data' / 'month_videos_2027.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print({k: [x['title'][:40] for x in v[:2]] for k, v in out.items()})
