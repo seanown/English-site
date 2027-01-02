@@ -33,3 +33,6 @@ scripts/*
 !js/when-to-go-calendar.js
 !scripts/remove_insights_nav_footer.py
 !scripts/sample-event.json
+!scripts/build_month_videos.py
+!js/video-embed.js
+!data/month_videos_2027.json

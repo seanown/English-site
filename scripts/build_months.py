@@ -42,7 +42,7 @@ def page(slug, title, desc, eyebrow, h1, badge, body, ld):
     t = t.replace('</head>', '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [PERSON, WEBSITE] + ld}, ensure_ascii=False, separators=(',', ':')) + '</script></head>', 1)
     t = t.replace('<link rel="stylesheet" href="../css/qa-v2.css">', '<link rel="stylesheet" href="../css/qa-v2.css"><link rel="stylesheet" href="../css/when-to-go.css">', 1)
     t = re.sub(r'\n\s*<section class="qa-sources">.*?</article>', '\n</article>', t, count=1, flags=re.S)
-    t = t.replace('</body>', '<script src="../js/when-to-go-calendar.js"></script></body>', 1)
+    t = t.replace('</body>', '<script src="../js/when-to-go-calendar.js"></script><script src="../js/video-embed.js" defer></script></body>', 1)
     (OUT / slug).write_text(t, encoding='utf-8')
     return url
 
@@ -171,6 +171,50 @@ def nav_html(y, n):
         items.append('<span></span>')
     return '<nav class="cal-nav" aria-label="Month">' + ''.join(items) + '</nav>'
 
+
+MV = json.loads((R / 'data' / 'month_videos_2027.json').read_text(encoding='utf-8')) if (R / 'data' / 'month_videos_2027.json').exists() else {}
+MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December']
+MT_UTM = '?utm_source=meetmacao&utm_medium=referral&utm_campaign=when_to_go'
+def esc_a(s):
+    return H.escape(s, quote=True)
+def vid_html(y, n):
+    vs = MV.get(str(n), []) if y == LATEST else []
+    if not vs:
+        return ''
+    main = [v for v in vs if not v.get('also')][:2] or vs[:2]
+    mt = f'https://macaotube.org/whats-on/{MONTHS_EN[n - 1].lower()}-{y}/{MT_UTM}'
+    cells = ''
+    for v in main:
+        u = f'https://www.youtube.com/watch?v={v["id"]}&utm_source=meetmacao&utm_medium=referral&utm_campaign=when_to_go'
+        cells += (f'<figure class="wtg-vid"><button type="button" class="vid-embed" data-id="{esc_a(v["id"])}" aria-label="Play: {esc_a(v["title"])}">'
+                  f'<img src="https://i.ytimg.com/vi/{esc_a(v["id"])}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">'
+                  f'<span class="vid-play" aria-hidden="true"></span></button>'
+                  f'<figcaption><a href="{u}" rel="noopener">{e(v["title"])}</a>'
+                  f'<small>{e(v["channel"])} &middot; on MacaoTube</small></figcaption></figure>')
+    lead = ('' if not any(v.get('also') for v in main) else
+            f'<p class="wtg-vid-note">Nothing filmed for {MONTHS_EN[n - 1]} {y} yet, so here are two recent videos from MacaoTube.</p>')
+    return (f'<h2 class="wtg-h" id="watch">Watch Macao in {MONTHS_EN[n - 1]} on video</h2>'
+            f'<p class="wtg-vid-intro">Two videos from <a href="https://macaotube.org/{MT_UTM[1:]}">MacaoTube</a>, my video site for people coming to Macao. Play them here, or '
+            f'<a href="{mt}">see every {MONTHS_EN[n - 1]} {y} video on MacaoTube</a>.</p>{lead}'
+            f'<div class="wtg-vids">' + cells + '</div>')
+
+def vid_ld(y, n, slug):
+    vs = MV.get(str(n), []) if y == LATEST else []
+    if not vs:
+        return []
+    main = [v for v in vs if not v.get('also')][:2] or vs[:2]
+    items = []
+    for i, v in enumerate(main):
+        vid = v['id']
+        items.append({"@type": "VideoObject", "@id": f'https://www.youtube.com/watch?v={vid}',
+                      "name": v['title'], "url": f'https://www.youtube.com/watch?v={vid}',
+                      "embedUrl": f'https://www.youtube-nocookie.com/embed/{vid}',
+                      "thumbnailUrl": f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg',
+                      "uploadDate": v['published'], "inLanguage": "en", "isFamilyFriendly": True,
+                      "publisher": {"@type": "Organization", "name": v['channel']},
+                      "partOfSeries": {"@type": "CreativeWorkSeries", "name": "MacaoTube", "url": "https://macaotube.org/"}})
+    return items
+
 for y in YEARS:
     data, fh = load_year(y)
     for m in data['months']:
@@ -211,7 +255,7 @@ for y in YEARS:
              f'<h2 class="wtg-h">Public holidays and long weekends</h2>{hol}{fest}'
              f'<h2 class="wtg-h">Crowds and prices</h2><p>{e(m["crowds"])}</p>'
              f'<h2 class="wtg-h">Weather in {mh}</h2><p>{e(m["weather"])}</p>'
-             f'<h2 class="wtg-h">My take for {mh}</h2><div class="wtg-take"><ul>{tips}</ul></div>' +
+             f'<h2 class="wtg-h">My take for {mh}</h2><div class="wtg-take"><ul>{tips}</ul></div>' + vid_html(y, m['n']) +
              ('' if past else always_html()) +
              f'<p class="wtg-src">{e(src)}</p>' + before + nav)
         desc = f'Macao in {mh} {y}: {m["tmean"]}°C average, {m["rain"]}, public holidays, a day-by-day event calendar and crowds.'
@@ -220,7 +264,7 @@ for y in YEARS:
         lede = f'<p class="lede">{e(m["season"])}. {e(m["weather"].split(":")[0])} Here is what {mh} in Macao looks like, who else will be there, and what I would do with your days.</p>'
         urls[(y, m['n'])] = page(slug, f'{name}: weather, holidays and events', desc, f'{mh} {y} &middot; {e(m["season"])}',
             f'Macao in {mh} {y}', badge, {'lede': lede, 'html': h},
-            [crumb(f'{S}/when-to-go/{slug}', name)] + calld + [{"@type": "Article", "@id": f'{S}/when-to-go/{slug}#article', "url": f'{S}/when-to-go/{slug}',
+            [crumb(f'{S}/when-to-go/{slug}', name)] + calld + vid_ld(y, m['n'], slug) + [{"@type": "Article", "@id": f'{S}/when-to-go/{slug}#article', "url": f'{S}/when-to-go/{slug}',
              "headline": f'{name}: weather, holidays and events', "description": desc, "inLanguage": "en", "dateModified": TODAY,
              "author": {"@id": S + "/sean/#person"}, "publisher": {"@id": S + "/sean/#person"}, "isPartOf": {"@id": S + "/#website"},
              "about": {"@type": "Place", "name": "Macao", "alternateName": "Macau"},
