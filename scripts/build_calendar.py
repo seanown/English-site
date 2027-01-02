@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
 """Build data/calendar_2027.json from the MGTO What's On export, festivals and holidays.
 
-Usage: python3 scripts/build_calendar.py . data/mgto_events_2027.json data/festivals_holidays_2027.json
-Input mgto_events_2027.json is produced by the scraper (see data/mgto_events_2027.json header "fetched").
+Usage: python3 scripts/build_calendar.py <repo> <year>
+Input data/mgto_events_<year>.json is produced by the scraper (see data/mgto_events_2027.json header "fetched").
 """
 import json, sys, datetime as dt
 from pathlib import Path
 
 R = Path(sys.argv[1] if len(sys.argv) > 1 else '.')
-src = Path(sys.argv[2] if len(sys.argv) > 2 else R / 'data/mgto_events_2027.json')
-fh = Path(sys.argv[3] if len(sys.argv) > 3 else R / 'data/festivals_holidays_2027.json')
-mg = json.loads(src.read_text(encoding='utf-8'))
-fh = json.loads(fh.read_text(encoding='utf-8'))
-Y = 2027
+Y = int(sys.argv[2]) if len(sys.argv) > 2 else 2027
+mg = json.loads((R / 'data' / f'mgto_events_{Y}.json').read_text(encoding='utf-8'))
+fh = json.loads((R / 'data' / f'festivals_holidays_{Y}.json').read_text(encoding='utf-8'))
 CAT = {'Festivities & Celebrations': 'fest', 'Stage & Music': 'stage', 'Exhibitions & Art': 'expo',
        'Experiences & Discoveries': 'exp', 'Culture & Heritage': 'heritage', 'Food & Markets': 'food'}
 
@@ -28,6 +26,9 @@ for i, e in enumerate(mg['events']):
         continue
     evs.append({'id': i, 't': e['t'], 'c': CAT.get(e['c'], 'exp'), 'ct': e['c'], 'v': e['v'], 'u': e['u'],
                 'r': [[a.isoformat(), b.isoformat()] for a, b in rngs]})
+for s, en, name, u in fh.get('major', []):
+    evs.append({'id': 10000 + len(evs), 't': name, 'c': 'fest', 'ct': 'Festivities & Celebrations', 'v': '', 'u': u,
+                'r': [[s, en]]})
 always = sorted([{'t': e['t'], 'c': CAT.get(e['c'], 'exp'), 'ct': e['c'], 'v': e['v'], 'u': e['u']}
                  for e in mg['events'] if not e['d']], key=lambda x: (x['ct'], x['t']))
 
@@ -58,5 +59,5 @@ for n in range(1, 13):
         if ym == f'{Y}-{n:02d}': m['tba'].append({'t': name, 'w': when, 'u': u})
     months[str(n)] = m
 out = {'fetched': mg.get('fetched'), 'source': mg.get('source'), 'months': months, 'always': always}
-(R / 'data' / 'calendar_2027.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+(R / 'data' / f'calendar_{Y}.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print('calendar', {k: (len(v['events']), len(v['long'])) for k, v in months.items()}, 'always', len(always))

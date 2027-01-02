@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Generate the month pages (/when-to-go/macao-in-<month>-2027.html, 12 pages),
+"""Generate the month pages (/when-to-go/macao-in-<month>-<year>.html for each year),
 the index /when-to-go/ and the homepage "This month / Next month" data file.
 
 The homepage block picks the current and next month in the browser (js/when-to-go.js),
 so it stays correct all year without a rebuild. Edit months_2027.json once a year.
 
-Usage: python3 build_months.py <repo> <months_2027.json>
+Usage: python3 build_months.py <repo> [years, e.g. 2026,2027]  (needs data/months_<y>.json, calendar_<y>.json, festivals_holidays_<y>.json)
 """
 import sys, json, pathlib, html as H, re
 
 R = pathlib.Path(sys.argv[1]).resolve()
-DATA = json.load(open(sys.argv[2] if len(sys.argv) > 2 else R / 'data' / 'months_2027.json'))
+YEARS = [int(y) for y in sys.argv[2].split(',')] if len(sys.argv) > 2 else [2026, 2027]
+LATEST = max(YEARS)
 S = 'https://www.meetmacao.com'
 OUT = R / 'when-to-go'
 OUT.mkdir(exist_ok=True)
@@ -56,7 +57,8 @@ def rows(pairs, k):
         return f'<p class="wtg-none">No {k} in this month.</p>'
     return '<ul class="wtg-list">' + ''.join(f'<li><b>{e(a)}</b> {e(b)}</li>' for a, b in pairs) + '</ul>'
 
-CAL = json.load(open(str(R / 'data' / 'calendar_2027.json'), encoding='utf-8')) if (R / 'data' / 'calendar_2027.json').exists() else None
+CAL = None
+CALY = LATEST
 CATN = {'fest': 'Festivities', 'stage': 'Stage & music', 'expo': 'Exhibition', 'exp': 'Experience', 'heritage': 'Culture', 'food': 'Food & market'}
 WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 import datetime as _dt
@@ -106,12 +108,12 @@ def cal_html(n):
     long_ = ''.join(f'<li><a href="{e(ev["u"])}" target="_blank" rel="noopener">{e(ev["t"])}</a> <small>{CATN[ev["c"]]} &middot; {e(ev["v"])} &middot; until {fmtday(ev["e"])}</small></li>' for ev in sorted(cm['long'], key=lambda x: x['e']))
     tba = ''.join(f'<li><b>{e(x["t"])}</b> {e(x["w"])} &middot; <a href="{x["u"]}" target="_blank" rel="noopener">official page</a></li>' for x in cm['tba'])
     n_ev = len(cm['events']) + len(cm['long'])
-    html_ = (f'<h2 class="wtg-h">What\'s on in {_dt.date(2027, n, 1):%B} 2027, day by day</h2>'
-             f'<p class="cal-intro">{n_ev} events from the official Macao Government Tourism Office listings, plus public holidays and the festivals that fall in {_dt.date(2027, n, 1):%B}. Tap a day to see everything on it.</p>'
+    html_ = (f'<h2 class="wtg-h">What\'s on in {_dt.date(CALY, n, 1):%B} {CALY}, day by day</h2>'
+             f'<p class="cal-intro">{n_ev} events from the official Macao Government Tourism Office listings, plus public holidays and the festivals that fall in {_dt.date(CALY, n, 1):%B}. Tap a day to see everything on it.</p>'
              + filt + head + grid +
              '<p class="cal-key"><span class="k-hol"></span> public holiday <span class="k-f"></span> festival <span class="k-ev"></span> event &middot; times and venues are on the official listing; check before you go.</p>')
     if long_:
-        html_ += f'<h3 class="wtg-h3">On for most of {_dt.date(2027, n, 1):%B}</h3><ul class="wtg-list cal-long">{long_}</ul>'
+        html_ += f'<h3 class="wtg-h3">On for most of {_dt.date(CALY, n, 1):%B}</h3><ul class="wtg-list cal-long">{long_}</ul>'
     if tba:
         html_ += f'<h3 class="wtg-h3">Big events this month, dates to be confirmed</h3><ul class="wtg-list">{tba}</ul>'
     ld = []
@@ -133,59 +135,123 @@ def always_html():
         out += f'<h3 class="wtg-h3">{e(k)}</h3><ul class="wtg-list">{""}</ul>'.replace('></ul>', '>' + ''.join(f'<li><a href="{e(a["u"])}" target="_blank" rel="noopener">{e(a["t"])}</a> <small>{e(a["v"])}</small></li>' for a in items) + '</ul>')
     return out
 
-months = DATA['months']
+
+def slug_of(m, y):
+    return f'macao-in-{m["name"].lower()}-{y}.html'
+
+def load_year(y):
+    global CAL, CALY
+    data = json.load(open(R / 'data' / f'months_{y}.json', encoding='utf-8'))
+    cf = R / 'data' / f'calendar_{y}.json'
+    CAL = json.load(open(cf, encoding='utf-8')) if cf.exists() else None
+    CALY = y
+    fh = json.load(open(R / 'data' / f'festivals_holidays_{y}.json', encoding='utf-8'))
+    return data, fh
+
 urls = {}
-for m in months:
-    slug = f'macao-in-{m["name"].lower()}-2027.html'
-    name = f'Macao in {m["name"]} 2027'
-    qa = ''.join(f'<li><a href="../macau-qa/{q}.html">See the answer</a></li>' for q in m.get('qa', []))
-    mh = m['name']
-    calh, calld = cal_html(m['n'])
-    h = f'''
-<section class="wtg-snap">
-  <div class="wtg-stat"><span class="wtg-num">{m["tmax"]}°C</span><small>average high</small></div>
-  <div class="wtg-stat"><span class="wtg-num">{m["tmean"]}°C</span><small>average</small></div>
-  <div class="wtg-stat"><span class="wtg-num">{m["tmin"]}°C</span><small>average low</small></div>
-  <div class="wtg-stat"><span class="wtg-num">{m["rh"]}%</span><small>humidity</small></div>
-  <div class="wtg-stat"><span class="wtg-num wtg-sm">{e(m["rain"])}</span><small>rain</small></div>
-</section>
-<h2 class="wtg-h">Weather in {mh} 2027</h2><p>{e(m["weather"])}</p>
-{calh}
-<h2 class="wtg-h">Public holidays and long weekends</h2>{rows(m["holidays"], "public holidays")}
-<h3 class="wtg-h3">Major festivals and celebrations</h3>{rows(m["events"], "big events")}
-<h2 class="wtg-h">Crowds and prices</h2><p>{e(m["crowds"])}</p>
-<h2 class="wtg-h">My take for {mh}</h2><div class="wtg-take"><ul>{''.join(f"<li>{e(t)}</li>" for t in m["tips"])}</ul></div>
-<h2 class="wtg-h">Before you come</h2><ul class="wtg-list"><li><a href="index.html">Every month of 2027 compared</a></li><li><a href="../whats-new/index.html">What's new and changed in Macao right now</a></li><li><a href="../itineraries/index.html">1, 2 and 3 day itineraries</a></li><li><a href="https://macaotube.org/topics/festivals/">Watch {mh} in Macao on MacaoTube</a></li></ul>
-{always_html()}
-<p class="wtg-src">Event and festival listings adapted from the Macao Government Tourism Office (What's On and Event Calendar), last checked 2 January 2027; always confirm times and venues on the official page. Weather figures: monthly averages from the Macao Meteorological and Geophysical Bureau (1987 to present). Holidays: Government of the Macao SAR, 2027 public holiday table. Events: Macao Government Tourism Office calendar. Lunar festivals move every year; check the date with MGTO before you book around them.</p>
-'''
-    desc = f'Macao in {mh} 2027: {m["tmean"]}°C average, {m["rain"]}, public holidays, events and crowds, from someone who lives here.'
-    urls[m['n']] = page(slug, f'{name}: weather, holidays and events', desc, f'{mh} 2027 &middot; {e(m["season"])}',
-        f'Macao in {mh} 2027',
-        '<p class="qa-lastup">&#10003; Updated <time datetime="2027-01-02">2 January 2027</time> &middot; 2027 holidays checked against gov.mo</p>',
-        {'lede': f'<p class="lede">{e(m["season"])}. {e(m["weather"].split(":")[0])} Here is what {mh} looks like, who else will be there, and what I would do with your days.</p>', 'html': h},
-        [crumb(f'{S}/when-to-go/{slug}', name)] + calld + [{"@type": "Article", "@id": f'{S}/when-to-go/{slug}#article', "url": f'{S}/when-to-go/{slug}',
-         "headline": f'{name}: weather, holidays and events', "description": desc, "inLanguage": "en", "dateModified": TODAY,
-         "author": {"@id": S + "/sean/#person"}, "publisher": {"@id": S + "/sean/#person"}, "isPartOf": {"@id": S + "/#website"},
-         "about": {"@type": "Place", "name": "Macao", "alternateName": "Macau"},
-         "spatialCoverage": {"@type": "Place", "name": "Macao"},
-         "temporalCoverage": f'2027-{m["n"]:02d}'}])
+meta = []
+for y in YEARS:
+    for m in load_year(y)[0]['months']:
+        urls[(y, m['n'])] = f"{S}/when-to-go/{slug_of(m, y)}"
+
+def nav_html(y, n):
+    items = []
+    pv = (y, n - 1) if n > 1 else (y - 1, 12)
+    nx = (y, n + 1) if n < 12 else (y + 1, 1)
+    if pv in urls:
+        d = _dt.date(pv[0], pv[1], 1); s = slug_of({"name": d.strftime("%B")}, pv[0])
+        items.append('<a class="cal-nav-a" href="' + s + '">&larr; ' + d.strftime("%B %Y") + '</a>')
+    else:
+        items.append('<span></span>')
+    items.append('<a class="cal-nav-a cal-nav-i" href="index.html">All months</a>')
+    if nx in urls:
+        d = _dt.date(nx[0], nx[1], 1); s = slug_of({"name": d.strftime("%B")}, nx[0])
+        items.append('<a class="cal-nav-a" href="' + s + '">' + d.strftime("%B %Y") + ' &rarr;</a>')
+    else:
+        items.append('<span></span>')
+    return '<nav class="cal-nav" aria-label="Month">' + ''.join(items) + '</nav>'
+
+for y in YEARS:
+    data, fh = load_year(y)
+    for m in data['months']:
+        load_year(y)
+        slug = slug_of(m, y)
+        name = f'Macao in {m["name"]} {y}'
+        mh = m['name']
+        past = y < LATEST
+        calh, calld = cal_html(m['n'])
+        nav = nav_html(y, m['n'])
+        if past:
+            hol_rows = []
+            for d, hn, k in fh['holidays']:
+                dd = _dt.date.fromisoformat(d)
+                if dd.month == m['n']:
+                    hol_rows.append((dd.strftime('%-d %b') + (' (afternoon)' if k else ''), hn))
+            hol = rows(hol_rows, "public holidays") + '<p class="wtg-none">Festivals and big events that fell in this month are in the calendar above.</p>'
+            fest = ''
+        else:
+            hol = rows(m['holidays'], "public holidays")
+            fest = '<h3 class="wtg-h3">Major festivals and celebrations</h3>' + rows(m['events'], "big events")
+        src = ("Event and festival listings adapted from the Macao Government Tourism Office (What's On, Event Calendar)"
+               + ('' if past else ' and the Cultural Affairs Bureau') +
+               ", last checked 2 January 2027; always confirm times and venues on the official page. Weather figures: monthly averages from the "
+               "Macao Meteorological and Geophysical Bureau (1987 to present). Holidays: Government of the Macao SAR public holiday table. Lunar festivals move every year.")
+        before = '<h2 class="wtg-h">Before you come</h2><ul class="wtg-list"><li><a href="index.html">Every month compared</a></li>'
+        if not past:
+            before += '<li><a href="../whats-new/index.html">What&#39;s new and changed in Macao right now</a></li>'
+        before += '<li><a href="../itineraries/index.html">1, 2 and 3 day itineraries</a></li><li><a href="https://macaotube.org/topics/festivals/">Watch Macao on MacaoTube</a></li></ul>'
+        tips = ''.join(f"<li>{e(x)}</li>" for x in m["tips"])
+        h = (nav +
+             f'<section class="wtg-snap"><div class="wtg-stat"><span class="wtg-num">{m["tmax"]}°C</span><small>average high</small></div>'
+             f'<div class="wtg-stat"><span class="wtg-num">{m["tmean"]}°C</span><small>average</small></div>'
+             f'<div class="wtg-stat"><span class="wtg-num">{m["tmin"]}°C</span><small>average low</small></div>'
+             f'<div class="wtg-stat"><span class="wtg-num">{m["rh"]}%</span><small>humidity</small></div>'
+             f'<div class="wtg-stat"><span class="wtg-num wtg-sm">{e(m["rain"])}</span><small>rain</small></div></section>' +
+             calh +
+             f'<h2 class="wtg-h">Public holidays and long weekends</h2>{hol}{fest}'
+             f'<h2 class="wtg-h">Crowds and prices</h2><p>{e(m["crowds"])}</p>'
+             f'<h2 class="wtg-h">Weather in {mh}</h2><p>{e(m["weather"])}</p>'
+             f'<h2 class="wtg-h">My take for {mh}</h2><div class="wtg-take"><ul>{tips}</ul></div>' +
+             ('' if past else always_html()) +
+             f'<p class="wtg-src">{e(src)}</p>' + before + nav)
+        desc = f'Macao in {mh} {y}: {m["tmean"]}°C average, {m["rain"]}, public holidays, a day-by-day event calendar and crowds.'
+        badge = ('<p class="qa-lastup">&#10003; Past month, events listed for reference &middot; holidays checked against gov.mo</p>' if past else
+                 '<p class="qa-lastup">&#10003; Updated <time datetime="2027-01-02">2 January 2027</time> &middot; 2027 holidays checked against gov.mo &middot; events from MGTO What&#39;s On</p>')
+        lede = f'<p class="lede">{e(m["season"])}. {e(m["weather"].split(":")[0])} Here is what {mh} in Macao looks like, who else will be there, and what I would do with your days.</p>'
+        urls[(y, m['n'])] = page(slug, f'{name}: weather, holidays and events', desc, f'{mh} {y} &middot; {e(m["season"])}',
+            f'Macao in {mh} {y}', badge, {'lede': lede, 'html': h},
+            [crumb(f'{S}/when-to-go/{slug}', name)] + calld + [{"@type": "Article", "@id": f'{S}/when-to-go/{slug}#article', "url": f'{S}/when-to-go/{slug}',
+             "headline": f'{name}: weather, holidays and events', "description": desc, "inLanguage": "en", "dateModified": TODAY,
+             "author": {"@id": S + "/sean/#person"}, "publisher": {"@id": S + "/sean/#person"}, "isPartOf": {"@id": S + "/#website"},
+             "about": {"@type": "Place", "name": "Macao", "alternateName": "Macau"},
+             "spatialCoverage": {"@type": "Place", "name": "Macao"},
+             "temporalCoverage": f'{y}-{m["n"]:02d}'}])
+        meta.append((y, m['n'], m['name'], m['tmean'], m['season'], urls[(y, m['n'])]))
 
 # index
-cards = ''.join(f'<a class="wtg-card" data-m="{m["n"]}" href="{urls[m["n"]].split("/")[-1]}"><span class="wtg-m">{e(m["name"])}</span>'
-                f'<span class="wtg-t">{m["tmean"]}°C &middot; {e(m["season"])}</span><span class="wtg-badge"></span></a>' for m in months)
-idx_h = f'<h2 class="wtg-h">Month by month, 2027</h2><div class="wtg-grid">{cards}</div><p class="wtg-src">The badges show this month and next month, worked out from the date on your device.</p>'
-page('index.html', 'When to Go: Macao Month by Month (2027)', 'Weather, public holidays, events and crowds for every month of 2027 in Macao, from someone who lives here.',
-     'When to go', 'Macao month by month, 2027', '<p class="qa-lastup">&#10003; Updated <time datetime="2027-01-02">2 January 2027</time> &middot; 2027 holidays checked against gov.mo</p>',
-     {'lede': '<p class="lede">Macao has no bad month, but it has very different months. Here is each month of 2027: weather, holidays, events and crowds, plus what I would do with your days.</p>', 'html': idx_h},
+secs = ''
+for y in sorted(set(p[0] for p in meta), reverse=True):
+    cards = ''.join(f'<a class="wtg-card" data-m="{p[1]}" data-y="{p[0]}" href="{p[5].split("/")[-1]}"><span class="wtg-m">{e(p[2])} {p[0]}</span>'
+                    f'<span class="wtg-t">{p[3]}°C &middot; {e(p[4])}</span><span class="wtg-badge"></span></a>' for p in meta if p[0] == y)
+    secs += f'<h2 class="wtg-h">{y}</h2><div class="wtg-grid">{cards}</div>'
+idx_h = ('<p class="wtg-lead">Open any month to see it day by day: public holidays, festivals, concerts, exhibitions and the big events, '
+         'from the official Macao Government Tourism Office listings. Arrows on each month page move you to the month before or after.</p>'
+         + secs + '<p class="wtg-src">The badges show this month and next month, worked out from the date on your device.</p>')
+page('index.html', 'When to Go: Macao Month by Month (2026 and 2027)', 'Weather, public holidays and a day-by-day event calendar for every month of 2026 and 2027 in Macao, from someone who lives here.',
+     'When to go', 'Macao month by month', '<p class="qa-lastup">&#10003; Updated <time datetime="2027-01-02">2 January 2027</time> &middot; events from MGTO What&#39;s On</p>',
+     {'lede': '<p class="lede">Macao has no bad month, but it has very different months. Pick a month to see the weather, the holidays, every event on the official calendar, and what I would do with your days.</p>', 'html': idx_h},
      [crumb(f'{S}/when-to-go/', 'When to Go'), {"@type": "CollectionPage", "@id": f'{S}/when-to-go/#webpage', "url": f'{S}/when-to-go/',
-      "name": "When to Go: Macao Month by Month (2027)", "inLanguage": "en", "isPartOf": {"@id": S + "/#website"}, "author": {"@id": S + "/sean/#person"},
-      "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": m['n'], "name": f'Macao in {m["name"]} 2027', "url": urls[m['n']]} for m in months]}}])
+      "name": "When to Go: Macao Month by Month (2026 and 2027)", "inLanguage": "en", "isPartOf": {"@id": S + "/#website"}, "author": {"@id": S + "/sean/#person"},
+      "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f'Macao in {p[2]} {p[0]}', "url": p[5]} for i, p in enumerate(meta)]}}])
 
 # homepage data for js/when-to-go.js
 (R / 'js').mkdir(exist_ok=True)
-(R / 'js' / 'when-to-go-data.js').write_text('window.WTG=' + json.dumps([{"n": m['n'], "name": m['name'], "t": m['tmean'], "s": m['season'], "u": '/when-to-go/' + urls[m['n']].split('/')[-1]} for m in months], ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+(R / 'js' / 'when-to-go-data.js').write_text('window.WTG=' + json.dumps(
+    [{"n": n, "name": nm, "t": tm, "s": se, "u": '/when-to-go/' + urls[(y, n)].split('/')[-1]} for (y, n, nm, tm, se, _) in meta if y == LATEST],
+    ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 # index badges (this month / next month)
-js = '<script>(function(){var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,nx=m==12?0:m+1;if(y!==2027)return;document.querySelectorAll(".wtg-card[data-m]").forEach(function(c){var k=+c.dataset.m,b=c.querySelector(".wtg-badge");if(k===m){c.classList.add("is-this");b.textContent="This month";}else if(k===nx){c.classList.add("is-next");b.textContent="Next month";}});})();</script>'
+js = ('<script>(function(){var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,nx=m==12?0:m+1;if(y!==' + str(LATEST) + ')return;'
+      'document.querySelectorAll(".wtg-card[data-m]").forEach(function(c){var k=+c.dataset.m,b=c.querySelector(".wtg-badge");if(+c.dataset.y!==y)return;'
+      'if(k===m){c.classList.add("is-this");b.textContent="This month";}else if(k===nx){c.classList.add("is-next");b.textContent="Next month";}});})();</script>')
 p_ = OUT / 'index.html'; p_.write_text(p_.read_text(encoding='utf-8').replace('</body>', js + '</body>', 1), encoding='utf-8')
 print('months', len(urls), 'urls')

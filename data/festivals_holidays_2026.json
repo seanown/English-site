@@ -1,0 +1,217 @@
+{
+ "note": "gov.mo 2026 public holiday table; lunar dates via lunardate, checked against MGTO 2026 Event Calendar.",
+ "holidays": [
+  [
+   "2026-01-01",
+   "New Year's Day",
+   ""
+  ],
+  [
+   "2026-02-16",
+   "Lunar New Year's Eve",
+   "afternoon"
+  ],
+  [
+   "2026-02-17",
+   "Lunar New Year's Day (Year of the Horse)",
+   ""
+  ],
+  [
+   "2026-02-18",
+   "2nd day of Lunar New Year",
+   ""
+  ],
+  [
+   "2026-02-19",
+   "3rd day of Lunar New Year",
+   ""
+  ],
+  [
+   "2026-04-03",
+   "Good Friday",
+   ""
+  ],
+  [
+   "2026-04-04",
+   "Day before Easter",
+   ""
+  ],
+  [
+   "2026-04-05",
+   "Ching Ming Festival",
+   ""
+  ],
+  [
+   "2026-04-06",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2026-04-07",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2026-05-01",
+   "Labour Day",
+   ""
+  ],
+  [
+   "2026-05-24",
+   "Buddha's Birthday",
+   ""
+  ],
+  [
+   "2026-05-25",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2026-06-19",
+   "Tun Ng Festival (Dragon Boat Festival)",
+   ""
+  ],
+  [
+   "2026-09-26",
+   "Day following the Mid-Autumn Festival",
+   ""
+  ],
+  [
+   "2026-09-28",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2026-10-01",
+   "National Day of the People's Republic of China",
+   ""
+  ],
+  [
+   "2026-10-02",
+   "Day following National Day",
+   ""
+  ],
+  [
+   "2026-10-18",
+   "Chung Yeung Festival",
+   ""
+  ],
+  [
+   "2026-10-19",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2026-11-02",
+   "All Souls' Day",
+   ""
+  ],
+  [
+   "2026-12-08",
+   "Feast of the Immaculate Conception",
+   ""
+  ],
+  [
+   "2026-12-20",
+   "Macao SAR Establishment Day",
+   ""
+  ],
+  [
+   "2026-12-21",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2026-12-22",
+   "Winter Solstice",
+   ""
+  ],
+  [
+   "2026-12-24",
+   "Christmas Eve",
+   ""
+  ],
+  [
+   "2026-12-25",
+   "Christmas",
+   ""
+  ],
+  [
+   "2026-12-31",
+   "New Year's Eve",
+   "afternoon"
+  ]
+ ],
+ "festivals": [
+  [
+   "2026-03-03",
+   "Lantern Festival",
+   "https://www.macaotourism.gov.mo/en/events/calendar"
+  ],
+  [
+   "2026-03-20",
+   "Feast of the God Tou Tei",
+   "https://www.macaotourism.gov.mo/en/events/calendar/feast-of-the-god-tou-tei"
+  ],
+  [
+   "2026-04-05",
+   "Easter Sunday",
+   ""
+  ],
+  [
+   "2026-05-09",
+   "A-Ma Festival",
+   "https://www.macaotourism.gov.mo/en/events/calendar/a-ma-festival"
+  ],
+  [
+   "2026-05-13",
+   "Procession of Our Lady of Fatima",
+   "https://www.macaotourism.gov.mo/en/events/calendar/procession-of-our-lady-of-fatima"
+  ],
+  [
+   "2026-05-24",
+   "Feast of the Drunken Dragon",
+   "https://www.macaotourism.gov.mo/en/events/calendar/feast-of-the-drunken-dragon"
+  ],
+  [
+   "2026-07-02",
+   "Feast of Na Tcha",
+   ""
+  ],
+  [
+   "2026-08-06",
+   "Feast of Kuan Tai",
+   ""
+  ],
+  [
+   "2026-08-19",
+   "Feast of the Maidens",
+   ""
+  ],
+  [
+   "2026-08-26",
+   "Hungry Ghosts Festival",
+   ""
+  ],
+  [
+   "2026-09-25",
+   "Mid-Autumn Festival",
+   "https://www.macaotourism.gov.mo/en/events/calendar/mid-autumn-festival"
+  ]
+ ],
+ "major": [
+  [
+   "2026-03-28",
+   "2026-03-29",
+   "Macao International Parade (Cultural Affairs Bureau)",
+   "https://www.icm.gov.mo/"
+  ],
+  [
+   "2026-10-02",
+   "2026-11-29",
+   "38th Macao International Music Festival",
+   "https://www.icm.gov.mo/"
+  ]
+ ],
+ "major_tba": []
+}
