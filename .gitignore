@@ -24,5 +24,12 @@ scripts/*
 !scripts/build_whats_new.py
 !data/months_2027.json
 !data/whats_new.json
+!data/calendar_2027.json
+!data/mgto_events_2027.json
+!data/whatson_cards_raw.json
+!data/festivals_holidays_2027.json
+!scripts/build_calendar.py
+!scripts/scrape_mgto_whatson.py
+!js/when-to-go-calendar.js
 !scripts/remove_insights_nav_footer.py
 !scripts/sample-event.json

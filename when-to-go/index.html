@@ -77,5 +77,5 @@ function set(v){m.setAttribute('aria-hidden',v?'false':'true');document.body.sty
 o.addEventListener('click',function(){set(true);});c.addEventListener('click',function(){set(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
 </script><!--/MMENU-->
-<script>(function(){var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,nx=m==12?0:m+1;if(y!==2027)return;document.querySelectorAll(".wtg-card[data-m]").forEach(function(c){var k=+c.dataset.m,b=c.querySelector(".wtg-badge");if(k===m){c.classList.add("is-this");b.textContent="This month";}else if(k===nx){c.classList.add("is-next");b.textContent="Next month";}});})();</script></body>
+<script src="../js/when-to-go-calendar.js"></script><script>(function(){var d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,nx=m==12?0:m+1;if(y!==2027)return;document.querySelectorAll(".wtg-card[data-m]").forEach(function(c){var k=+c.dataset.m,b=c.querySelector(".wtg-badge");if(k===m){c.classList.add("is-this");b.textContent="This month";}else if(k===nx){c.classList.add("is-next");b.textContent="Next month";}});})();</script></body>
 </html>

@@ -1,0 +1,223 @@
+{
+ "note": "Lunar dates computed with the lunardate library and cross-checked against MGTO 2026 calendar dates and the gov.mo 2027 public holiday table. Western fixed-date feasts per MGTO.",
+ "holidays": [
+  [
+   "2027-01-01",
+   "New Year's Day",
+   ""
+  ],
+  [
+   "2027-02-05",
+   "Lunar New Year's Eve",
+   "afternoon"
+  ],
+  [
+   "2027-02-06",
+   "Lunar New Year's Day (Year of the Goat)",
+   ""
+  ],
+  [
+   "2027-02-07",
+   "2nd day of Lunar New Year",
+   ""
+  ],
+  [
+   "2027-02-08",
+   "3rd day of Lunar New Year",
+   ""
+  ],
+  [
+   "2027-02-09",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2027-02-10",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2027-03-26",
+   "Good Friday",
+   ""
+  ],
+  [
+   "2027-03-27",
+   "Day before Easter",
+   ""
+  ],
+  [
+   "2027-03-29",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2027-04-05",
+   "Ching Ming Festival",
+   ""
+  ],
+  [
+   "2027-05-01",
+   "Labour Day",
+   ""
+  ],
+  [
+   "2027-05-03",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2027-05-13",
+   "Buddha's Birthday",
+   ""
+  ],
+  [
+   "2027-06-09",
+   "Tun Ng Festival (Dragon Boat Festival)",
+   ""
+  ],
+  [
+   "2027-09-16",
+   "Day following the Mid-Autumn Festival",
+   ""
+  ],
+  [
+   "2027-10-01",
+   "National Day of the People's Republic of China",
+   ""
+  ],
+  [
+   "2027-10-02",
+   "Day following National Day",
+   ""
+  ],
+  [
+   "2027-10-04",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2027-10-08",
+   "Chung Yeung Festival",
+   ""
+  ],
+  [
+   "2027-11-02",
+   "All Souls' Day",
+   ""
+  ],
+  [
+   "2027-12-08",
+   "Feast of the Immaculate Conception",
+   ""
+  ],
+  [
+   "2027-12-20",
+   "Macao SAR Establishment Day",
+   ""
+  ],
+  [
+   "2027-12-22",
+   "Winter Solstice",
+   ""
+  ],
+  [
+   "2027-12-24",
+   "Christmas",
+   ""
+  ],
+  [
+   "2027-12-25",
+   "Christmas",
+   ""
+  ],
+  [
+   "2027-12-27",
+   "Make-up holiday for public administration",
+   ""
+  ],
+  [
+   "2027-12-31",
+   "New Year's Eve",
+   "afternoon"
+  ]
+ ],
+ "festivals": [
+  [
+   "2027-02-20",
+   "Lantern Festival",
+   "https://www.macaotourism.gov.mo/en/events/calendar"
+  ],
+  [
+   "2027-03-09",
+   "Feast of the God Tou Tei",
+   "https://www.macaotourism.gov.mo/en/events/calendar/feast-of-the-god-tou-tei"
+  ],
+  [
+   "2027-03-28",
+   "Easter Sunday",
+   ""
+  ],
+  [
+   "2027-04-29",
+   "A-Ma Festival",
+   "https://www.macaotourism.gov.mo/en/events/calendar/a-ma-festival"
+  ],
+  [
+   "2027-05-13",
+   "Procession of Our Lady of Fatima; Feast of the Drunken Dragon",
+   "https://www.macaotourism.gov.mo/en/events/calendar/feast-of-the-drunken-dragon"
+  ],
+  [
+   "2027-06-22",
+   "Feast of Na Tcha",
+   ""
+  ],
+  [
+   "2027-07-27",
+   "Feast of Kuan Tai",
+   ""
+  ],
+  [
+   "2027-08-08",
+   "Feast of the Maidens",
+   ""
+  ],
+  [
+   "2027-08-15",
+   "Hungry Ghosts Festival",
+   ""
+  ],
+  [
+   "2027-09-15",
+   "Mid-Autumn Festival",
+   "https://www.macaotourism.gov.mo/en/events/calendar/mid-autumn-festival"
+  ]
+ ],
+ "major_tba": [
+  [
+   "2027-06",
+   "Macao International Dragon Boat Races",
+   "Usually mid-June, over two weekends",
+   "http://www.macaodragonboat.com/en/"
+  ],
+  [
+   "2027-09",
+   "Macao International Fireworks Display Contest",
+   "Usually late September to early October",
+   "https://fireworks.macaotourism.gov.mo/en"
+  ],
+  [
+   "2027-11",
+   "Macau Grand Prix",
+   "Usually the third weekend of November",
+   "https://www.macau.grandprix.gov.mo/"
+  ],
+  [
+   "2027-12",
+   "Light Up Macao",
+   "Usually from early December to early January",
+   "https://lum.macaotourism.gov.mo/en/"
+  ]
+ ]
+}

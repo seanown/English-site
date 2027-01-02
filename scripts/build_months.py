@@ -41,6 +41,7 @@ def page(slug, title, desc, eyebrow, h1, badge, body, ld):
     t = t.replace('</head>', '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [PERSON, WEBSITE] + ld}, ensure_ascii=False, separators=(',', ':')) + '</script></head>', 1)
     t = t.replace('<link rel="stylesheet" href="../css/qa-v2.css">', '<link rel="stylesheet" href="../css/qa-v2.css"><link rel="stylesheet" href="../css/when-to-go.css">', 1)
     t = re.sub(r'\n\s*<section class="qa-sources">.*?</article>', '\n</article>', t, count=1, flags=re.S)
+    t = t.replace('</body>', '<script src="../js/when-to-go-calendar.js"></script></body>', 1)
     (OUT / slug).write_text(t, encoding='utf-8')
     return url
 
@@ -55,6 +56,83 @@ def rows(pairs, k):
         return f'<p class="wtg-none">No {k} in this month.</p>'
     return '<ul class="wtg-list">' + ''.join(f'<li><b>{e(a)}</b> {e(b)}</li>' for a, b in pairs) + '</ul>'
 
+CAL = json.load(open(str(R / 'data' / 'calendar_2027.json'), encoding='utf-8')) if (R / 'data' / 'calendar_2027.json').exists() else None
+CATN = {'fest': 'Festivities', 'stage': 'Stage & music', 'expo': 'Exhibition', 'exp': 'Experience', 'heritage': 'Culture', 'food': 'Food & market'}
+WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+import datetime as _dt
+def fmtday(d):
+    d = _dt.date.fromisoformat(d)
+    return f'{d.day} {d:%b}'
+
+def cal_html(n):
+    """Day-by-day calendar for month n, plus long-running shows and events still to be dated."""
+    if not CAL: return '', []
+    cm = CAL['months'][str(n)]
+    hol = {h['day']: h for h in cm['holidays']}
+    fes = {}
+    for f in cm['festivals']: fes.setdefault(f['day'], []).append(f)
+    byday = {}
+    for ev in cm['events']:
+        for a, b in ev['days']:
+            for d in range(a, b + 1):
+                byday.setdefault(d, []).append(ev)
+    cells = ['<div class="cal-day cal-out" aria-hidden="true"></div>'] * cm['first_weekday']
+    for d in range(1, cm['days'] + 1):
+        items = byday.get(d, [])
+        cls = 'cal-day'
+        wd = (cm['first_weekday'] + d - 1) % 7
+        if wd in (0, 6): cls += ' cal-we'
+        if d in hol: cls += ' cal-hol'
+        c = [f'<div class="{cls}" id="d{n}-{d}"><span class="cal-n">{d}</span>']
+        if d in hol:
+            c.append(f'<span class="cal-h">{e(hol[d]["n"])}{" (afternoon off)" if hol[d]["k"] else ""}</span>')
+        for f in fes.get(d, []):
+            nm = e(f['n'])
+            c.append(f'<a class="cal-f" href="{f["u"]}" target="_blank" rel="noopener">{nm}</a>' if f['u'] else f'<span class="cal-f">{nm}</span>')
+        for i, ev in enumerate(items):
+            u, tt = e(ev['u']), e(ev['t'])
+            more = ' cal-x' if i >= 2 else ''
+            c.append(f'<a class="cal-ev c-{ev["c"]}{more}" href="{u}" target="_blank" rel="noopener" title="{tt} at {e(ev["v"])}">'
+                     f'<i>{CATN[ev["c"]]}</i>{tt}</a>')
+        if len(items) > 2:
+            c.append(f'<button type="button" class="cal-more" aria-label="Show all {len(items)} events on {d}">+{len(items)-2} more</button>')
+        c.append('</div>')
+        cells.append(''.join(c))
+    grid = '<div class="cal-grid">' + ''.join(cells) + '</div>'
+    head = '<div class="cal-head">' + ''.join(f'<span>{w}</span>' for w in WD) + '</div>'
+    filt = ('<div class="cal-filter" role="group" aria-label="Filter by type">' +
+            ''.join(f'<button type="button" data-c="{k}" aria-pressed="{str(v).lower()}" class="on">{"All" if k=="all" else CATN[k]}</button>'
+                    for k, v in [('all', 1), ('fest', 1), ('stage', 1), ('expo', 1), ('exp', 1), ('food', 1), ('heritage', 1)]) + '</div>')
+    long_ = ''.join(f'<li><a href="{e(ev["u"])}" target="_blank" rel="noopener">{e(ev["t"])}</a> <small>{CATN[ev["c"]]} &middot; {e(ev["v"])} &middot; until {fmtday(ev["e"])}</small></li>' for ev in sorted(cm['long'], key=lambda x: x['e']))
+    tba = ''.join(f'<li><b>{e(x["t"])}</b> {e(x["w"])} &middot; <a href="{x["u"]}" target="_blank" rel="noopener">official page</a></li>' for x in cm['tba'])
+    n_ev = len(cm['events']) + len(cm['long'])
+    html_ = (f'<h2 class="wtg-h">What\'s on in {_dt.date(2027, n, 1):%B} 2027, day by day</h2>'
+             f'<p class="cal-intro">{n_ev} events from the official Macao Government Tourism Office listings, plus public holidays and the festivals that fall in {_dt.date(2027, n, 1):%B}. Tap a day to see everything on it.</p>'
+             + filt + head + grid +
+             '<p class="cal-key"><span class="k-hol"></span> public holiday <span class="k-f"></span> festival <span class="k-ev"></span> event &middot; times and venues are on the official listing; check before you go.</p>')
+    if long_:
+        html_ += f'<h3 class="wtg-h3">On for most of {_dt.date(2027, n, 1):%B}</h3><ul class="wtg-list cal-long">{long_}</ul>'
+    if tba:
+        html_ += f'<h3 class="wtg-h3">Big events this month, dates to be confirmed</h3><ul class="wtg-list">{tba}</ul>'
+    ld = []
+    for f in cm['festivals']:
+        ld.append({"@type": "Event", "name": f['n'], "startDate": f['d'], "endDate": f['d'], "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                   "location": {"@type": "Place", "name": "Macao", "address": {"@type": "PostalAddress", "addressLocality": "Macao", "addressCountry": "MO"}}})
+    for ev in cm['events'] + cm['long']:
+        ld.append({"@type": "Event", "name": ev['t'], "startDate": ev['s'], "endDate": ev['e'], "url": ev['u'],
+                   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                   "location": {"@type": "Place", "name": ev['v'] or "Macao", "address": {"@type": "PostalAddress", "addressLocality": "Macao", "addressCountry": "MO"}}})
+    return html_, ld
+
+def always_html():
+    if not CAL: return ''
+    g = {}
+    for a in CAL['always']: g.setdefault(a['ct'], []).append(a)
+    out = f'<h2 class="wtg-h">Always on in Macao</h2><p>Museums, theme parks and experiences that run all year, straight from the tourism office list. Opening hours change; check each listing.</p>'
+    for k, items in g.items():
+        out += f'<h3 class="wtg-h3">{e(k)}</h3><ul class="wtg-list">{""}</ul>'.replace('></ul>', '>' + ''.join(f'<li><a href="{e(a["u"])}" target="_blank" rel="noopener">{e(a["t"])}</a> <small>{e(a["v"])}</small></li>' for a in items) + '</ul>')
+    return out
+
 months = DATA['months']
 urls = {}
 for m in months:
@@ -62,6 +140,7 @@ for m in months:
     name = f'Macao in {m["name"]} 2027'
     qa = ''.join(f'<li><a href="../macau-qa/{q}.html">See the answer</a></li>' for q in m.get('qa', []))
     mh = m['name']
+    calh, calld = cal_html(m['n'])
     h = f'''
 <section class="wtg-snap">
   <div class="wtg-stat"><span class="wtg-num">{m["tmax"]}°C</span><small>average high</small></div>
@@ -71,19 +150,21 @@ for m in months:
   <div class="wtg-stat"><span class="wtg-num wtg-sm">{e(m["rain"])}</span><small>rain</small></div>
 </section>
 <h2 class="wtg-h">Weather in {mh} 2027</h2><p>{e(m["weather"])}</p>
+{calh}
 <h2 class="wtg-h">Public holidays and long weekends</h2>{rows(m["holidays"], "public holidays")}
-<h2 class="wtg-h">What is on</h2>{rows(m["events"], "events")}
+<h3 class="wtg-h3">Major festivals and celebrations</h3>{rows(m["events"], "big events")}
 <h2 class="wtg-h">Crowds and prices</h2><p>{e(m["crowds"])}</p>
 <h2 class="wtg-h">My take for {mh}</h2><div class="wtg-take"><ul>{''.join(f"<li>{e(t)}</li>" for t in m["tips"])}</ul></div>
 <h2 class="wtg-h">Before you come</h2><ul class="wtg-list"><li><a href="index.html">Every month of 2027 compared</a></li><li><a href="../whats-new/index.html">What's new and changed in Macao right now</a></li><li><a href="../itineraries/index.html">1, 2 and 3 day itineraries</a></li><li><a href="https://macaotube.org/topics/festivals/">Watch {mh} in Macao on MacaoTube</a></li></ul>
-<p class="wtg-src">Weather figures: monthly averages from the Macao Meteorological and Geophysical Bureau (1987 to present). Holidays: Government of the Macao SAR, 2027 public holiday table. Events: Macao Government Tourism Office calendar. Lunar festivals move every year; check the date with MGTO before you book around them.</p>
+{always_html()}
+<p class="wtg-src">Event and festival listings adapted from the Macao Government Tourism Office (What's On and Event Calendar), last checked 2 January 2027; always confirm times and venues on the official page. Weather figures: monthly averages from the Macao Meteorological and Geophysical Bureau (1987 to present). Holidays: Government of the Macao SAR, 2027 public holiday table. Events: Macao Government Tourism Office calendar. Lunar festivals move every year; check the date with MGTO before you book around them.</p>
 '''
     desc = f'Macao in {mh} 2027: {m["tmean"]}°C average, {m["rain"]}, public holidays, events and crowds, from someone who lives here.'
     urls[m['n']] = page(slug, f'{name}: weather, holidays and events', desc, f'{mh} 2027 &middot; {e(m["season"])}',
         f'Macao in {mh} 2027',
         '<p class="qa-lastup">&#10003; Updated <time datetime="2027-01-02">2 January 2027</time> &middot; 2027 holidays checked against gov.mo</p>',
         {'lede': f'<p class="lede">{e(m["season"])}. {e(m["weather"].split(":")[0])} Here is what {mh} looks like, who else will be there, and what I would do with your days.</p>', 'html': h},
-        [crumb(f'{S}/when-to-go/{slug}', name), {"@type": "Article", "@id": f'{S}/when-to-go/{slug}#article', "url": f'{S}/when-to-go/{slug}',
+        [crumb(f'{S}/when-to-go/{slug}', name)] + calld + [{"@type": "Article", "@id": f'{S}/when-to-go/{slug}#article', "url": f'{S}/when-to-go/{slug}',
          "headline": f'{name}: weather, holidays and events', "description": desc, "inLanguage": "en", "dateModified": TODAY,
          "author": {"@id": S + "/sean/#person"}, "publisher": {"@id": S + "/sean/#person"}, "isPartOf": {"@id": S + "/#website"},
          "about": {"@type": "Place", "name": "Macao", "alternateName": "Macau"},
