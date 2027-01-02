@@ -5,22 +5,55 @@
   'use strict';
   var host = document.getElementById('wtg-home');
   if (!host || !window.WTG) return;
+  var lang = (document.documentElement.lang || 'en').toLowerCase();
+  var isPt = lang.indexOf('pt') === 0;
+  var isEs = lang.indexOf('es') === 0;
+  var monthsPt = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  var monthsEs = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
   var now = new Date();
   var y = now.getFullYear();
   if (y !== 2027) {
-    host.innerHTML = '<p class="sec-sub">Month pages for ' + y + ' are on the way. <a href="/when-to-go/">See all months</a></p>';
+    host.innerHTML = isPt
+      ? '<p class="sec-sub">As páginas mensais de ' + y + ' estão a caminho. <a href="/when-to-go/">Ver todos os meses</a></p>'
+      : isEs
+        ? '<p class="sec-sub">Las páginas mensuales de ' + y + ' están en camino. <a href="/when-to-go/">Ver todos los meses</a></p>'
+        : '<p class="sec-sub">Month pages for ' + y + ' are on the way. <a href="/when-to-go/">See all months</a></p>';
     return;
   }
   var m = now.getMonth() + 1;
   var nx = m === 12 ? 1 : m + 1;
   var byN = {};
   window.WTG.forEach(function (x) { byN[x.n] = x; });
+  function monthUrl(x) {
+    if ((isPt || isEs) && (x.n === 1 || x.n === 2)) return (isPt ? '/pt' : '/es') + x.u;
+    return x.u;
+  }
+  function monthName(x) {
+    if (isPt) return monthsPt[x.n - 1];
+    if (isEs) return monthsEs[x.n - 1];
+    return x.name;
+  }
+  function summary(x) {
+    if (!isPt && !isEs) return x.s;
+    var mapPt = {1:'Inverno fresco e seco',2:'Ano Novo Chinês, fresco e a ficar húmido'};
+    var mapEs = {1:'Invierno fresco y seco',2:'Año Nuevo chino, fresco y más húmedo'};
+    return (isPt ? mapPt[x.n] : mapEs[x.n]) || x.s;
+  }
   function card(kicker, x) {
     if (!x) return '';
-    return '<a class="wtg-card" href="' + x.u + '"><span class="wtg-kicker">' + kicker + '</span><span class="wtg-m">Macao in ' + x.name + ' 2027</span>' +
-      '<span class="wtg-t">' + x.t + '°C average &middot; ' + x.s + '</span></a>';
+    var place = isPt ? 'Macau em ' : isEs ? 'Macao en ' : 'Macao in ';
+    var avg = isPt || isEs ? '°C em média' : '°C average';
+    if (isEs) avg = '°C de media';
+    return '<a class="wtg-card" href="' + monthUrl(x) + '"><span class="wtg-kicker">' + kicker + '</span><span class="wtg-m">' + place + monthName(x) + ' 2027</span>' +
+      '<span class="wtg-t">' + x.t + avg + ' &middot; ' + summary(x) + '</span></a>';
   }
-  var next = m === 12 ? '' : card('Next month', byN[nx]);
-  host.innerHTML = '<div class="wtg-two">' + card('This month', byN[m]) + next + '</div>' +
-    '<p class="wtg-more"><a href="/when-to-go/">Every month of 2027</a> &middot; <a href="/whats-new/">What\'s new and changed right now</a></p>';
+  var thisK = isPt ? 'Este mês' : isEs ? 'Este mes' : 'This month';
+  var nextK = isPt ? 'Próximo mês' : isEs ? 'Próximo mes' : 'Next month';
+  var next = m === 12 ? '' : card(nextK, byN[nx]);
+  var more = isPt
+    ? '<p class="wtg-more"><a href="/when-to-go/">Todos os meses de 2027</a> &middot; <a href="/whats-new/">O que há de novo e o que mudou agora</a></p>'
+    : isEs
+      ? '<p class="wtg-more"><a href="/when-to-go/">Todos los meses de 2027</a> &middot; <a href="/whats-new/">Lo nuevo y lo que acaba de cambiar</a></p>'
+      : '<p class="wtg-more"><a href="/when-to-go/">Every month of 2027</a> &middot; <a href="/whats-new/">What\'s new and changed right now</a></p>';
+  host.innerHTML = '<div class="wtg-two">' + card(thisK, byN[m]) + next + '</div>' + more;
 })();

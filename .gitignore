@@ -34,6 +34,10 @@ scripts/*
 !scripts/remove_insights_nav_footer.py
 !scripts/sample-event.json
 !scripts/build_month_videos.py
+!scripts/i18n_config.py
+!scripts/clone_i18n_shells.py
+!scripts/build_lang_sitemaps.py
+!scripts/verify_i18n.py
 !data/month_videos_2027.json
 !data/video_titles_en.json
 !data/channel_names_en.json

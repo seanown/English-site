@@ -15,4 +15,8 @@
   --font-display: "Cinzel", "Trajan Pro", ui-serif, serif; --font-body: "EB Garamond", "Garamond", ui-serif, Georgia, serif; --font-outlier: var(--font-body);
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;
+  --lang-switch-gap: 0.45rem;
+  --lang-switch-size: 0.92rem;
+  --lang-switch-pad-y: 0.2rem;
+  --lang-switch-pad-x: 0.35rem;
 }
