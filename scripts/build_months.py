@@ -188,7 +188,7 @@ def vid_html(y, n):
         yt = f'https://www.youtube.com/watch?v={v["id"]}'
         cells += (f'<a class="wtg-vid" href="{yt}" target="_blank" rel="noopener">'
                   f'<span class="wtg-vid-t">{e(v["title"])}</span>'
-                  f'<span class="wtg-vid-m">{e(v["channel"])} &middot; watch on YouTube &rarr;</span></a>')
+                  f'<span class="wtg-vid-m">{e(v["channel"])}{" &middot; English title by Meet Macao" if v.get("tr") else ""} &middot; watch on YouTube &rarr;</span></a>')
     lead = ('' if not any(v.get('also') for v in main) else
             f'<p class="wtg-vid-note">Nothing filmed for {MONTHS_EN[n - 1]} {y} yet, so here are two recent videos from MacaoTube.</p>')
     return (f'<h2 class="wtg-h" id="watch">Macao in {MONTHS_EN[n - 1]} on video</h2>'

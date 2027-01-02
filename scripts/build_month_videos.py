@@ -26,6 +26,20 @@ KEY = {1: r'new year|countdown|light up|lights of macao|幻彩耀濠江|christma
 TOPIC = {11: 'Grand Prix'}
 MO = re.compile(r'macau|macao|澳門|taipa|氹仔|coloane|路環|cotai|路氹|senado|議事亭|ruins|st\.? paul|大三巴|a-?ma temple|媽閣|g[uú]ia|東望洋|venetian|威尼斯人|wynn|永利|galaxy|銀河|melco|新濠|mgm|美高梅|sands|金沙|londoner|倫敦人|parisian|巴黎人|studio city|新濠影滙|grand lisboa|葡京', re.I)
 now = dt.date(2027, 1, 2)
+# English titles written by Meet Macao for official videos with Chinese original titles
+_tf = R / 'data' / 'video_titles_en.json'
+EN = {k: v for k, v in json.loads(_tf.read_text(encoding='utf-8')).items() if not k.startswith('_')} if _tf.exists() else {}
+_cf = R / 'data' / 'channel_names_en.json'
+CH = {k: v for k, v in json.loads(_cf.read_text(encoding='utf-8')).items() if not k.startswith('_')} if _cf.exists() else {}
+def ch_name(v):
+    return CH.get(v['channel'], v['channel'])
+def en_title(v):
+    """Display title and whether it is our English title."""
+    if v['id'] in EN:
+        return EN[v['id']], True
+    return v['title'].strip(), False
+def english(v):
+    return v.get('lang') == 'English' and not CJK.search(v['title']) or v['id'] in EN
 CJK = re.compile(r'[\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef\u3040-\u30ff\uac00-\ud7af]')  # Meet Macao is English-only (see LANG too): no Chinese/Japanese/Korean titles
 BAD = re.compile(r'\blive\b.*(toto|slot|gambl|casino)|(toto|slot|jackpot)|scam|vs\s|\bEASL\b|game highlights|match ?day|full (game|match)|vlog.*10 hours|full (movie|album)|fan ?meet|casa de macau usa|\bsa\b|\bmundo\b|\bbakit\b|\bnamin\b|duck (dash|race)', re.I)
 out = {}
@@ -34,16 +48,19 @@ for n in range(1, 13):
     rx = re.compile(KEY[n], re.I)
     cands = []
     for v in vids:
-        if BAD.search(v['title']) or CJK.search(v['title']) or v.get('lang') != 'English':
+        if BAD.search(v['title']) or not english(v):
             continue
         t = rx.search(v['title'])
         if not t:
+            continue
+        if n not in (1, 2) and re.search(r'chinese new year|lunar new year|農曆|新春|spring festival', v['title'], re.I):
             continue
         if not (v.get('official') or MO.search(v['title'])):
             continue
         s = 4
         if TOPIC.get(n) and v.get('topic') == TOPIC[n]: s += 4
         if v.get('official'): s += 1
+        if v['id'] in EN: s += 3          # official videos we have given English titles
         if v.get('lang') == 'English': s += 1
         pub = dt.date.fromisoformat(v['published'][:10])
         if (now - pub).days < 1000: s += 1
@@ -62,7 +79,8 @@ for n in range(1, 13):
     for s, pub, v in cands:
         if v['channel'] in chans or v['id'] in USED:
             continue
-        pick.append({'id': v['id'], 'title': v['title'].strip(), 'channel': v['channel'],
+        _t, _tr = en_title(v)
+        pick.append({'id': v['id'], 'title': _t, 'channel': ch_name(v), 'tr': _tr,
                      'published': v['published'][:10], 'official': bool(v.get('official')), 'views': int(v['views'] or 0)})
         chans.add(v['channel'])
         if len(pick) == 4:
@@ -70,11 +88,12 @@ for n in range(1, 13):
     if len(pick) < 3:
         pool = [v for v in vids if v.get('lang') == 'English' and not v['short'] and v['topic'] in
                 ('Festivals & events', 'Travel & sights', 'Casinos & shows', 'Arts & music')
-                and not BAD.search(v['title']) and not CJK.search(v['title']) and v.get('lang') == 'English' and (v.get('official') or MO.search(v['title'])) and v['channel'] not in chans
+                and not BAD.search(v['title']) and english(v) and (v.get('official') or MO.search(v['title'])) and v['channel'] not in chans
                 and v['id'] not in USED and v['id'] not in {x['id'] for x in pick}]
         pool.sort(key=lambda v: (bool(re.search(r'[\u4e00-\u9fff]', v['title'])), -int(v.get('official', 'False') == 'True'), -dt.date.fromisoformat(v['published'][:10]).toordinal()))
         for v in pool[:3 - len(pick)]:
-            pick.append({'id': v['id'], 'title': v['title'].strip(), 'channel': v['channel'], 'published': v['published'][:10],
+            _t, _tr = en_title(v)
+            pick.append({'id': v['id'], 'title': _t, 'channel': ch_name(v), 'tr': _tr, 'published': v['published'][:10],
                          'official': bool(v.get('official')), 'views': int(v['views'] or 0), 'also': True})
             chans.add(v['channel'])
     USED.update(x['id'] for x in pick)

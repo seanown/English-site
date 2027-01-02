@@ -35,3 +35,5 @@ scripts/*
 !scripts/sample-event.json
 !scripts/build_month_videos.py
 !data/month_videos_2027.json
+!data/video_titles_en.json
+!data/channel_names_en.json
