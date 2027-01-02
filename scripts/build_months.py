@@ -132,7 +132,7 @@ def always_html():
     for a in CAL['always']: g.setdefault(a['ct'], []).append(a)
     out = f'<h2 class="wtg-h">Always on in Macao</h2><p>Museums, theme parks and experiences that run all year, straight from the tourism office list. Opening hours change; check each listing.</p>'
     for k, items in g.items():
-        out += f'<h3 class="wtg-h3">{e(k)}</h3><ul class="wtg-list">{""}</ul>'.replace('></ul>', '>' + ''.join(f'<li><a href="{e(a["u"])}" target="_blank" rel="noopener">{e(a["t"])}</a> <small>{e(a["v"])}</small></li>' for a in items) + '</ul>')
+        out += f'<h3 class="wtg-h3">{e(k)}</h3><ul class="wtg-list">{""}</ul>'.replace('></ul>', '>' + ''.join(f'<li><a href="{e(a["u"])}" target="_blank" rel="noopener">{e(a["t"])}</a>{' &ndash; <small>' + e(a["v"]) + '</small>' if a["v"] and a["v"].casefold() not in a["t"].casefold() and a["t"].casefold() not in a["v"].casefold() else ''}</li>' for a in items) + '</ul>')
     return out
 
 
