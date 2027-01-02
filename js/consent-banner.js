@@ -20,6 +20,37 @@
 
   var STORAGE_KEY = 'seanown_consent';
   var PRIVACY_URL = 'https://www.meetmacao.com/privacy.html';
+  var lang = (document.documentElement.lang || 'en').toLowerCase();
+  var COPY = {
+    label: 'Cookie consent',
+    title: 'This site uses cookies',
+    text: 'I use Google Analytics to understand which pages are read, so I can write more of what is useful. No advertising, no selling your data. You can decline and keep browsing. See the ',
+    privacy: 'privacy policy',
+    accept: 'Accept',
+    decline: 'Decline',
+    settings: 'Cookie settings'
+  };
+  if (lang.indexOf('pt') === 0) {
+    COPY = {
+      label: 'Consentimento de cookies',
+      title: 'Este sítio usa cookies',
+      text: 'Uso o Google Analytics para perceber que páginas são lidas, para escrever mais do que é útil. Sem publicidade e sem venda dos seus dados. Pode recusar e continuar a navegar. Consulte a ',
+      privacy: 'política de privacidade',
+      accept: 'Aceitar',
+      decline: 'Recusar',
+      settings: 'Definições de cookies'
+    };
+  } else if (lang.indexOf('es') === 0) {
+    COPY = {
+      label: 'Consentimiento de cookies',
+      title: 'Este sitio usa cookies',
+      text: 'Uso Google Analytics para entender qué páginas se leen, y así escribir más de lo que resulta útil. Sin publicidad y sin vender tus datos. Puedes rechazar y seguir navegando. Consulta la ',
+      privacy: 'política de privacidad',
+      accept: 'Aceptar',
+      decline: 'Rechazar',
+      settings: 'Ajustes de cookies'
+    };
+  }
 
   /* ---------- 1. read existing choice ---------- */
   function readConsent() {
@@ -34,18 +65,18 @@
   banner.className = 'consent-banner';
   banner.setAttribute('role', 'dialog');
   banner.setAttribute('aria-live', 'polite');
-  banner.setAttribute('aria-label', 'Cookie consent');
+  banner.setAttribute('aria-label', COPY.label);
   banner.hidden = false;
 
   var title = document.createElement('strong');
   title.className = 'consent-title';
-  title.textContent = 'This site uses cookies';
+  title.textContent = COPY.title;
 
   var text = document.createElement('p');
-  text.textContent = 'I use Google Analytics to understand which pages are read, so I can write more of what is useful. No advertising, no selling your data. You can decline and keep browsing. See the ';
+  text.textContent = COPY.text;
   var link = document.createElement('a');
   link.href = PRIVACY_URL;
-  link.textContent = 'privacy policy';
+  link.textContent = COPY.privacy;
   text.appendChild(link);
   text.appendChild(document.createTextNode('.'));
 
@@ -71,8 +102,8 @@
     return btn;
   }
 
-  var accept = makeButton('Accept', 'consent-btn-accept', 'accept');
-  var reject = makeButton('Decline', 'consent-btn-reject', 'reject');
+  var accept = makeButton(COPY.accept, 'consent-btn-accept', 'accept');
+  var reject = makeButton(COPY.decline, 'consent-btn-reject', 'reject');
 
   var actions = document.createElement('div');
   actions.className = 'consent-actions';
@@ -100,7 +131,7 @@
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'consent-btn consent-btn-reject';
-    btn.textContent = 'Cookie settings';
+    btn.textContent = COPY.settings;
     btn.addEventListener('click', function () {
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       banner.hidden = false;

@@ -10,6 +10,15 @@
 (function () {
   'use strict';
 
+  try {
+    if (!document.querySelector('script[src="/js/lang-switcher.js"]')) {
+      var langSwitch = document.createElement('script');
+      langSwitch.src = '/js/lang-switcher.js';
+      langSwitch.defer = true;
+      (document.head || document.documentElement).appendChild(langSwitch);
+    }
+  } catch (e) {}
+
   var GA_ID = 'G-J92ZJ07QRW';
   var STORAGE_KEY = 'seanown_consent';
 

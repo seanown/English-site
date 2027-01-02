@@ -3,3 +3,5 @@ Allow: /
 Disallow: /search.html
 
 Sitemap: https://www.meetmacao.com/sitemap.xml
+Sitemap: https://www.meetmacao.com/sitemap-pt.xml
+Sitemap: https://www.meetmacao.com/sitemap-es.xml
