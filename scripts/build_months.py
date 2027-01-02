@@ -233,7 +233,7 @@ secs = ''
 for y in sorted(set(p[0] for p in meta), reverse=True):
     cards = ''.join(f'<a class="wtg-card" data-m="{p[1]}" data-y="{p[0]}" href="{p[5].split("/")[-1]}"><span class="wtg-m">{e(p[2])} {p[0]}</span>'
                     f'<span class="wtg-t">{p[3]}°C &middot; {e(p[4])}</span><span class="wtg-badge"></span></a>' for p in meta if p[0] == y)
-    secs += f'<h2 class="wtg-h">{y}</h2><div class="wtg-grid">{cards}</div>'
+    secs += f'<h2 class="wtg-h">{y}</h2>' + ('<p>Looking back: the <a href="../macau-2026-events.html">2026 events archive</a>.</p>' if y < LATEST else '') + f'<div class="wtg-grid">{cards}</div>'
 idx_h = ('<p class="wtg-lead">Open any month to see it day by day: public holidays, festivals, concerts, exhibitions and the big events, '
          'from the official Macao Government Tourism Office listings. Arrows on each month page move you to the month before or after.</p>'
          + secs + '<p class="wtg-src">The badges show this month and next month, worked out from the date on your device.</p>')

@@ -10,6 +10,18 @@
 
 # ── 2027-01-02 舊 ownsean.com 無 .html 連結 → /sean/<slug>.html（需放在其餘規則之前）──
 [[redirects]]
+  from = "/macao-events-calendar.html"
+  to = "/when-to-go/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/macao-events-calendar"
+  to = "/when-to-go/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/16th-aef"
   to = "/sean/16th-aef.html"
   status = 301
