@@ -8,6 +8,258 @@
 [functions]
   directory = "netlify/functions"
 
+# ── 2027-01-02 舊 ownsean.com 無 .html 連結 → /sean/<slug>.html（需放在其餘規則之前）──
+[[redirects]]
+  from = "/16th-aef"
+  to = "/sean/16th-aef.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/16th-aef/"
+  to = "/sean/16th-aef.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/article"
+  to = "/sean/article.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/article/"
+  to = "/sean/article.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/bay-youth-ai"
+  to = "/sean/bay-youth-ai.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/bay-youth-ai/"
+  to = "/sean/bay-youth-ai.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/capital-culture-civilisation"
+  to = "/sean/capital-culture-civilisation.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/capital-culture-civilisation/"
+  to = "/sean/capital-culture-civilisation.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/contact"
+  to = "/sean/contact.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/contact/"
+  to = "/sean/contact.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conversations"
+  to = "/sean/conversations.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/conversations/"
+  to = "/sean/conversations.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/curated"
+  to = "/sean/curated.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/curated/"
+  to = "/sean/curated.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/curated-01"
+  to = "/sean/curated-01.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/curated-01/"
+  to = "/sean/curated-01.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/data-valley"
+  to = "/sean/data-valley.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/data-valley/"
+  to = "/sean/data-valley.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/dragon-corridor"
+  to = "/sean/dragon-corridor.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/dragon-corridor/"
+  to = "/sean/dragon-corridor.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/eci"
+  to = "/sean/eci.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/eci/"
+  to = "/sean/eci.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/eci-macau-ai-forum"
+  to = "/sean/eci-macau-ai-forum.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/eci-macau-ai-forum/"
+  to = "/sean/eci-macau-ai-forum.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/gba-leadership"
+  to = "/sean/gba-leadership.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/gba-leadership/"
+  to = "/sean/gba-leadership.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/global-influencer-festival"
+  to = "/sean/global-influencer-festival.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/global-influencer-festival/"
+  to = "/sean/global-influencer-festival.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/insights"
+  to = "/sean/insights.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/insights/"
+  to = "/sean/insights.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/macau-five-year-plan-3rd"
+  to = "/sean/macau-five-year-plan-3rd.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/macau-five-year-plan-3rd/"
+  to = "/sean/macau-five-year-plan-3rd.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/mahbubani-49-questions"
+  to = "/sean/mahbubani-49-questions.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/mahbubani-49-questions/"
+  to = "/sean/mahbubani-49-questions.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/new-retail-rails"
+  to = "/sean/new-retail-rails.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/new-retail-rails/"
+  to = "/sean/new-retail-rails.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/news"
+  to = "/sean/news.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/news/"
+  to = "/sean/news.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/portfolio"
+  to = "/sean/portfolio.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/portfolio/"
+  to = "/sean/portfolio.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/research"
+  to = "/sean/research.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/research/"
+  to = "/sean/research.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/speaking"
+  to = "/sean/speaking.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/speaking/"
+  to = "/sean/speaking.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/thousand-brands"
+  to = "/sean/thousand-brands.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/thousand-brands/"
+  to = "/sean/thousand-brands.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/westlake-university"
+  to = "/sean/westlake-university.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/westlake-university/"
+  to = "/sean/westlake-university.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/wukong-culture"
+  to = "/sean/wukong-culture.html"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/wukong-culture/"
+  to = "/sean/wukong-culture.html"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://meetmacao.net/*"
   to = "https://www.meetmacao.com/:splat"

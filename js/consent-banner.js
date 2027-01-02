@@ -19,7 +19,7 @@
   'use strict';
 
   var STORAGE_KEY = 'seanown_consent';
-  var PRIVACY_URL = 'https://ownsean.com/privacy.html';
+  var PRIVACY_URL = 'https://www.meetmacao.com/privacy.html';
 
   /* ---------- 1. read existing choice ---------- */
   function readConsent() {
