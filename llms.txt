@@ -14,16 +14,16 @@
 
 ## Topics
 
-- [Casinos, Shows & Nightlife](https://www.meetmacao.com/macau-qa/topic-casinos-shows.html): The major resort-casinos, shows, nightlife and Macau Tower. 21+ for casino floors. (133 questions)
-- [Culture, Language & Everyday Life](https://www.meetmacao.com/macau-qa/topic-culture-life.html): Language, safety, prices, etiquette and the internet. (136 questions)
-- [Visas, Entry & Money](https://www.meetmacao.com/macau-qa/topic-entry-money.html): Visas and passports by nationality, the pataca, Hong Kong dollars and mobile payments. (77 questions)
-- [Festivals & Events](https://www.meetmacao.com/macau-qa/topic-festivals.html): Chinese New Year, fireworks, What's On, public holidays and typhoon season. (119 questions)
-- [Food & Drink](https://www.meetmacao.com/macau-qa/topic-food.html): Egg tarts, pork chop buns, Macanese cuisine, street food and buffets. (145 questions)
-- [Getting There & Getting Around](https://www.meetmacao.com/macau-qa/topic-getting-there.html): Ferries, the bridge bus, the airport, taxis and how to get around. (121 questions)
-- [Macau Grand Prix](https://www.meetmacao.com/macau-qa/topic-grand-prix.html): Dates, tickets, the Guia Circuit and the formula classes that race. (59 questions)
-- [Heritage & History](https://www.meetmacao.com/macau-qa/topic-heritage.html): Macau or Macao, Portuguese past, the Historic Centre and UNESCO. (119 questions)
-- [Living & Working in Macau](https://www.meetmacao.com/macau-qa/topic-living-working.html): Work permits, jobs, rent, cost of living and residency. (125 questions)
-- [Macau Policy & Future](https://www.meetmacao.com/macau-qa/topic-policy-future.html): One Country Two Systems, the gaming law, Hengqin and the Greater Bay Area. Sean's own view. (100 questions)
+- [Casinos, Shows & Nightlife](https://www.meetmacao.com/macau-qa/topic-casinos-shows.html): The major resort-casinos, shows, nightlife and Macau Tower. 21+ for casino floors. (1,082 questions)
+- [Culture, Language & Everyday Life](https://www.meetmacao.com/macau-qa/topic-culture-life.html): Language, safety, prices, etiquette and the internet. (1,082 questions)
+- [Visas, Entry & Money](https://www.meetmacao.com/macau-qa/topic-entry-money.html): Visas and passports by nationality, the pataca, Hong Kong dollars and mobile payments. (1,082 questions)
+- [Festivals & Events](https://www.meetmacao.com/macau-qa/topic-festivals.html): Chinese New Year, fireworks, What's On, public holidays and typhoon season. (1,082 questions)
+- [Food & Drink](https://www.meetmacao.com/macau-qa/topic-food.html): Egg tarts, pork chop buns, Macanese cuisine, street food and buffets. (1,082 questions)
+- [Getting There & Getting Around](https://www.meetmacao.com/macau-qa/topic-getting-there.html): Ferries, the bridge bus, the airport, taxis and how to get around. (1,082 questions)
+- [Macau Grand Prix](https://www.meetmacao.com/macau-qa/topic-grand-prix.html): Dates, tickets, the Guia Circuit and the formula classes that race. (1,082 questions)
+- [Heritage & History](https://www.meetmacao.com/macau-qa/topic-heritage.html): Macau or Macao, Portuguese past, the Historic Centre and UNESCO. (1,082 questions)
+- [Living & Working in Macau](https://www.meetmacao.com/macau-qa/topic-living-working.html): Work permits, jobs, rent, cost of living and residency. (1,082 questions)
+- [Macau Policy & Future](https://www.meetmacao.com/macau-qa/topic-policy-future.html): One Country Two Systems, the gaming law, Hengqin and the Greater Bay Area. Sean's own view. (1,082 questions)
 
 ## Citing and quoting
 

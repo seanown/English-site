@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "echo 'static site, no build step'"
+  command = "python3 scripts/update_counts.py && python3 scripts/build_sitemap.py"
 
 [build.environment]
   NODE_VERSION = "18"
